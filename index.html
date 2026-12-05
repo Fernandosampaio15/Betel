@@ -2214,16 +2214,10 @@
         }
 
         const shade = document.createElement('span');
-        shade.className = 'absolute inset-0 bg-gradient-to-t from-betel-navy via-betel-navy/30 to-transparent';
+        shade.className = 'absolute inset-0 bg-gradient-to-t from-betel-navy via-betel-navy/50 to-transparent';
 
         const label = document.createElement('span');
         label.className = 'absolute left-0 right-0 bottom-0 p-3 sm:p-5 block';
-        if (album.data) {
-          const date = document.createElement('span');
-          date.className = 'block font-mono text-[11px] font-semibold text-betel-terracottaGlow';
-          date.textContent = album.data;
-          label.appendChild(date);
-        }
         const title = document.createElement('span');
         title.className = 'block font-serif text-base sm:text-xl font-bold text-white leading-snug';
         title.textContent = album.titulo;
