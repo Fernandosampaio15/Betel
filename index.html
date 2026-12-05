@@ -181,7 +181,7 @@
     .momentos-track {
       display: flex;
       width: max-content;
-      animation: momentosScroll 40s linear infinite;
+      animation: momentosScroll 64s linear infinite;
     }
 
     .momentos-viewport:hover .momentos-track,
@@ -664,8 +664,8 @@
   </section>
 
   <!-- =====================================================================
-       3.1 MOMENTOS NO CULTO (5 fotos rolando na horizontal + Cultos Anteriores)
-       Para trocar as fotos: substitua os arquivos em /fotos (culto-1.jpg ... culto-5.jpg)
+       3.1 MOMENTOS NO CULTO (fotos rolando na horizontal + Cultos Anteriores)
+       Para trocar as fotos: substitua os arquivos em /fotos (culto-1.jpg ... culto-8.jpg)
   ====================================================================== -->
   <section id="momentos" class="relative py-20 sm:py-24 bg-betel-navy architectural-grid overflow-hidden border-t border-betel-taupe/20">
     <div class="pointer-events-none absolute -top-24 left-[-6%] w-[460px] h-[460px] ambient-terracotta rounded-full blur-3xl"></div>
@@ -692,23 +692,35 @@
         <div class="momentos-track" id="momentos-track">
             <figure class="momento-card" style="aspect-ratio: 1200 / 900">
               <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
-              <img src="/fotos/culto-1.jpg" alt="Momento de louvor no culto da Betel" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
-            </figure>
-            <figure class="momento-card" style="aspect-ratio: 675 / 900">
-              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
-              <img src="/fotos/culto-2.jpg" alt="Pregação da Palavra no culto da Betel" width="675" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+              <img src="/fotos/culto-1.jpg" alt="Pregação da Palavra no culto da Betel" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
             </figure>
             <figure class="momento-card" style="aspect-ratio: 1200 / 900">
               <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
-              <img src="/fotos/culto-3.jpg" alt="Momento de oração com a igreja reunida" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+              <img src="/fotos/culto-2.jpg" alt="Momento de oração durante o culto" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
             </figure>
-            <figure class="momento-card" style="aspect-ratio: 675 / 900">
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
               <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
-              <img src="/fotos/culto-4.jpg" alt="Músico ao teclado durante o louvor" width="675" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+              <img src="/fotos/culto-3.jpg" alt="Louvor no culto da Betel" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
             </figure>
-            <figure class="momento-card" style="aspect-ratio: 506 / 900">
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
               <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
-              <img src="/fotos/culto-5.jpg" alt="Adoração com as mãos levantadas no culto" width="506" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+              <img src="/fotos/culto-4.jpg" alt="Jovens em oração no culto" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-5.jpg" alt="Ministração da Palavra no púlpito" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-6.jpg" alt="Momento de oração e entrega" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-7.jpg" alt="Jovens orando juntos" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-8.jpg" alt="Irmão acompanhando a Palavra" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
             </figure>
         </div>
       </div>
@@ -2031,7 +2043,7 @@
       }
     }
 
-    // Momentos no Culto: duplica as 5 fotos para a faixa rolar em loop contínuo
+    // Momentos no Culto: duplica as fotos para a faixa rolar em loop contínuo
     function initMomentosMarquee() {
       const track = document.getElementById('momentos-track');
       if (!track) return;
