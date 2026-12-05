@@ -1054,8 +1054,9 @@
 
   <!-- =====================================================================
        DEDICATED PAGE 0: FOTOS DOS CULTOS (#fotos)
-       Cada álbum é uma pasta do Google Drive. Para adicionar um culto, edite a
-       lista ALBUNS_DE_FOTOS no <script> do fim da página.
+       As fotos vêm do Google Drive: uma pasta por mês, com uma subpasta por culto.
+       Culto novo = subpasta nova no Drive (aparece sozinha). Mês novo = uma linha
+       na lista PASTAS_DE_FOTOS no <script> do fim da página.
   ====================================================================== -->
   <section id="view-fotos" class="hidden min-h-screen">
     <div class="relative py-14 sm:py-20 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
@@ -1086,11 +1087,13 @@
     <div class="py-12 sm:py-16 bg-betel-cream text-betel-navy architectural-grid-light">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Álbuns (gerados a partir de ALBUNS_DE_FOTOS) -->
-        <div id="albuns-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" role="tablist" aria-label="Álbuns de fotos por culto"></div>
+        <!-- Cultos (descobertos nas subpastas das PASTAS_DE_FOTOS) -->
+        <div id="albuns-grid" class="space-y-8" aria-label="Álbuns de fotos por culto"></div>
 
         <!-- Fotos do álbum escolhido (pasta do Google Drive) -->
-        <div id="album-viewer" class="mt-10 sm:mt-12 scroll-mt-28">
+        <p id="album-status" class="text-sm text-betel-navy/60 py-10 text-center">Carregando fotos…</p>
+
+        <div id="album-viewer" class="hidden mt-10 sm:mt-12 scroll-mt-28">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
             <div>
               <p id="album-data" class="font-mono text-xs font-semibold text-betel-terracotta"></p>
@@ -1103,8 +1106,6 @@
               <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
           </div>
-          <p id="album-status" class="text-sm text-betel-navy/60 py-10 text-center">Carregando fotos…</p>
-
           <!-- Galeria (montada a partir da pasta do Drive) -->
           <div id="album-photos" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
@@ -1780,14 +1781,15 @@
     // =====================================================================
     // FOTOS DOS CULTOS — edite aqui
     // ---------------------------------------------------------------------
-    // Cada linha é um álbum = uma pasta do Google Drive com todas as fotos de um culto.
-    // A pasta precisa estar compartilhada como "Qualquer pessoa com o link".
-    // O culto mais recente vem primeiro. "capa" é a foto do cartão (pasta /fotos).
-    //   { data: '9 de dezembro de 2026', pasta: 'LINK DA PASTA NO DRIVE', capa: '/fotos/capa-xxxx.jpg' },
-    const ALBUNS_DE_FOTOS = [
-      { data: '2 de dezembro de 2026', pasta: 'https://drive.google.com/drive/folders/1dnOLiCRBgfTo2SIx9b7J5cGz7U01nTMb', capa: '/fotos/capa-album-2.jpg' },
-      { data: '25 de novembro de 2026', pasta: 'https://drive.google.com/drive/folders/16-UsAGALUD6bzUiENQeV1HqVZnQGuH84', capa: '/fotos/capa-album-1.jpg' },
-    ].map(album => ({ ...album, titulo: album.data, data: 'Culto de quarta-feira' }));
+    // Cada linha é a pasta de um mês no Google Drive. Dentro dela, cada culto
+    // tem a sua subpasta com a data no nome, por exemplo "[CULTO] [02/12]".
+    // O site lê as subpastas sozinho: para publicar um culto novo, basta criar a
+    // subpasta no Drive e colocar as fotos. Só é preciso mexer aqui quando
+    // começar um mês novo (o mais recente vem primeiro).
+    // As pastas precisam estar compartilhadas como "Qualquer pessoa com o link".
+    const PASTAS_DE_FOTOS = [
+      { mes: 'Dezembro de 2026', pasta: 'https://drive.google.com/drive/folders/1cNpTVipOVKZiyPof44Ev3Y3io1s7HeXR' },
+    ];
     // =====================================================================
 
     // Page View Router (#inicio, #fotos, #privacidade, #lgpd)
@@ -2047,6 +2049,8 @@
       return /^[A-Za-z0-9_-]{10,}$/.test(text) ? text : null;
     }
 
+    let albums = [];          // cultos encontrados nas pastas do Drive
+    let albumsRequested = false;
     let selectedAlbumIndex = 0;
 
     // O Drive só é consultado quando a página de fotos é aberta
@@ -2072,6 +2076,7 @@
       document.getElementById('album-status').classList.add('hidden');
       document.getElementById('album-photos').classList.add('hidden');
       document.getElementById('album-frame-wrap').classList.remove('hidden');
+      document.getElementById('album-viewer').classList.remove('hidden');
     }
 
     function renderAlbumPhotos(photos, albumTitle) {
@@ -2097,24 +2102,84 @@
       grid.classList.remove('hidden');
     }
 
-    function loadSelectedAlbum() {
-      const album = ALBUNS_DE_FOTOS[selectedAlbumIndex];
-      const id = album && getDriveFolderId(album.pasta);
-      if (!id) return;
+    const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
+    // "[CULTO] [02/12]" + "Dezembro de 2026"  ->  { tipo: 'Culto', titulo: '2 de dezembro de 2026' }
+    function describeCulto(folderName, monthLabel) {
+      const dateMatch = folderName.match(/(\d{1,2})\s*[\/.-]\s*(\d{1,2})/);
+      const rest = folderName.replace(/[\[\]]/g, ' ').replace(/\d{1,2}\s*[\/.-]\s*\d{1,2}/, '').replace(/\s+/g, ' ').trim();
+      const tipo = rest ? rest.charAt(0).toUpperCase() + rest.slice(1).toLowerCase() : 'Culto';
+      const year = (String(monthLabel || '').match(/\d{4}/) || [])[0];
+
+      if (dateMatch && +dateMatch[2] >= 1 && +dateMatch[2] <= 12) {
+        const day = +dateMatch[1];
+        const month = +dateMatch[2];
+        return { tipo, titulo: day + ' de ' + MESES[month - 1] + (year ? ' de ' + year : ''), ordem: month * 100 + day };
+      }
+      return { tipo: 'Culto', titulo: rest || folderName, ordem: 0 };
+    }
+
+    function fetchDriveFolder(id) {
+      return fetch('/api/album?id=' + encodeURIComponent(id)).then(response => (response.ok ? response.json() : Promise.reject()));
+    }
+
+    // Chamado quando a página de fotos é aberta: o Drive só é consultado nesse momento
+    function loadSelectedAlbum() {
+      if (albumsRequested) return;
+      albumsRequested = true;
+
+      const months = PASTAS_DE_FOTOS.map(item => ({ mes: item.mes, id: getDriveFolderId(item.pasta) })).filter(item => item.id);
+      if (!months.length) return;
+
+      Promise.all(months.map(month => fetchDriveFolder(month.id).catch(() => null)))
+        .then(results => {
+          albums = [];
+          results.forEach((data, i) => {
+            if (!data) return;
+            const month = months[i];
+            const cultos = (data.folders || [])
+              .filter(folder => folder.count !== 0)
+              .map(folder => ({ ...describeCulto(folder.name, month.mes), id: folder.id, count: folder.count, cover: folder.cover, mes: month.mes }))
+              .sort((a, b) => b.ordem - a.ordem);
+            // Pasta de mês sem subpastas, com as fotos direto nela: vira um álbum único
+            if (!cultos.length && data.photos && data.photos.length) {
+              cultos.push({ tipo: 'Culto', titulo: month.mes, id: month.id, count: data.photos.length, cover: data.photos[0], mes: month.mes });
+            }
+            albums.push(...cultos);
+          });
+
+          if (!albums.length) throw new Error('sem álbuns');
+          renderAlbunsDeFotos();
+          showSelectedAlbum();
+        })
+        .catch(() => {
+          // Reserva: mostra a pasta do mês mais recente direto do Drive
+          document.getElementById('album-titulo').textContent = months[0].mes;
+          document.getElementById('album-data').textContent = 'Fotos dos cultos';
+          document.getElementById('album-link').href = 'https://drive.google.com/drive/folders/' + months[0].id;
+          showAlbumFallback(months[0].id);
+        });
+    }
+
+    function showSelectedAlbum() {
+      const album = albums[selectedAlbumIndex];
+      if (!album) return;
+
+      const total = album.count ? ' · ' + album.count + (album.count === 1 ? ' foto' : ' fotos') : '';
       document.getElementById('album-titulo').textContent = album.titulo;
-      document.getElementById('album-data').textContent = album.data || '';
-      document.getElementById('album-link').href = 'https://drive.google.com/drive/folders/' + id;
+      document.getElementById('album-data').textContent = album.tipo + total;
+      document.getElementById('album-link').href = 'https://drive.google.com/drive/folders/' + album.id;
+      document.getElementById('album-viewer').classList.remove('hidden');
 
       document.querySelectorAll('#albuns-grid button').forEach((btn, i) => {
         const active = i === selectedAlbumIndex;
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.classList.toggle('ring-4', active);
         btn.classList.toggle('ring-betel-terracotta', active);
       });
 
-      if (loadedAlbumId === id) return;
-      loadedAlbumId = id;
+      if (loadedAlbumId === album.id) return;
+      loadedAlbumId = album.id;
       albumPhotos = [];
 
       const status = document.getElementById('album-status');
@@ -2123,16 +2188,15 @@
       document.getElementById('album-photos').classList.add('hidden');
       document.getElementById('album-frame-wrap').classList.add('hidden');
 
-      fetch('/api/album?id=' + encodeURIComponent(id))
-        .then(response => (response.ok ? response.json() : Promise.reject()))
+      fetchDriveFolder(album.id)
         .then(data => {
-          if (loadedAlbumId !== id) return; // o visitante já trocou de álbum
+          if (loadedAlbumId !== album.id) return; // o visitante já trocou de álbum
           if (!data.photos || !data.photos.length) throw new Error('vazio');
           albumPhotos = data.photos;
-          renderAlbumPhotos(albumPhotos, album.titulo);
+          renderAlbumPhotos(albumPhotos, album.tipo + ' de ' + album.titulo);
         })
         .catch(() => {
-          if (loadedAlbumId === id) showAlbumFallback(id);
+          if (loadedAlbumId === album.id) showAlbumFallback(album.id);
         });
     }
 
@@ -2191,25 +2255,38 @@
       }, { passive: true });
     }
 
+    // Cartões dos cultos, agrupados por mês
     function renderAlbunsDeFotos() {
-      const grid = document.getElementById('albuns-grid');
-      if (!grid) return;
+      const wrap = document.getElementById('albuns-grid');
+      if (!wrap) return;
+      wrap.replaceChildren();
 
-      ALBUNS_DE_FOTOS.forEach((album, index) => {
-        if (!getDriveFolderId(album.pasta)) return;
+      let currentMonth = null;
+      let grid = null;
+
+      albums.forEach((album, index) => {
+        if (album.mes !== currentMonth) {
+          currentMonth = album.mes;
+          const section = document.createElement('div');
+          const heading = document.createElement('h2');
+          heading.className = 'text-xs font-bold uppercase tracking-[0.26em] text-betel-terracotta mb-4';
+          heading.textContent = album.mes;
+          grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6';
+          section.append(heading, grid);
+          wrap.appendChild(section);
+        }
 
         const card = document.createElement('button');
         card.type = 'button';
-        card.setAttribute('role', 'tab');
         card.className = 'group relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden bg-betel-navy text-left shadow-glass-light transition-all';
 
-        if (album.capa) {
+        if (album.cover) {
           const cover = document.createElement('img');
-          cover.src = album.capa;
           cover.alt = '';
           cover.loading = 'lazy';
           cover.className = 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
-          cover.onerror = () => cover.remove();
+          setPhotoSrc(cover, album.cover, 600);
           card.appendChild(cover);
         }
 
@@ -2222,11 +2299,17 @@
         title.className = 'block font-serif text-base sm:text-xl font-bold text-white leading-snug';
         title.textContent = album.titulo;
         label.appendChild(title);
+        if (album.count) {
+          const count = document.createElement('span');
+          count.className = 'block text-xs text-betel-cream/80 mt-0.5';
+          count.textContent = album.tipo + ' · ' + album.count + (album.count === 1 ? ' foto' : ' fotos');
+          label.appendChild(count);
+        }
 
         card.append(shade, label);
         card.addEventListener('click', () => {
           selectedAlbumIndex = index;
-          loadSelectedAlbum();
+          showSelectedAlbum();
           document.getElementById('album-viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         grid.appendChild(card);
@@ -2236,7 +2319,6 @@
     // Subtle Scroll Reveal Animation, Mouse Spotlight & Initial Route Sync
     document.addEventListener('DOMContentLoaded', () => {
       initMomentosMarquee();
-      renderAlbunsDeFotos();
       initLightbox();
       syncViewFromHash();
       refreshLgpdProtocolBadge();
