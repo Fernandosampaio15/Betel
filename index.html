@@ -1078,7 +1078,7 @@
           Fotos dos <span class="italic text-betel-terracottaGlow">Cultos</span>
         </h1>
         <p class="text-base sm:text-lg text-betel-cream/80 mt-4 max-w-3xl leading-relaxed font-light">
-          Escolha um culto para ver todas as fotos daquele encontro.
+          Escolha a data do culto para ver todas as fotos daquele encontro.
         </p>
       </div>
     </div>
@@ -1780,14 +1780,14 @@
     // =====================================================================
     // FOTOS DOS CULTOS — edite aqui
     // ---------------------------------------------------------------------
-    // Cada linha é um álbum = uma pasta do Google Drive com as fotos do culto.
+    // Cada linha é um álbum = uma pasta do Google Drive com todas as fotos de um culto.
     // A pasta precisa estar compartilhada como "Qualquer pessoa com o link".
-    // O álbum mais recente vem primeiro. "capa" é a foto do cartão (pasta /fotos).
-    //   { titulo: 'Culto de Quarta', data: '09/12/2026', pasta: 'LINK DA PASTA NO DRIVE', capa: '/fotos/capa-xxxx.jpg' },
+    // O culto mais recente vem primeiro. "capa" é a foto do cartão (pasta /fotos).
+    //   { data: '9 de dezembro de 2026', pasta: 'LINK DA PASTA NO DRIVE', capa: '/fotos/capa-xxxx.jpg' },
     const ALBUNS_DE_FOTOS = [
-      { titulo: 'Oração e Palavra', data: '', pasta: 'https://drive.google.com/drive/folders/1dnOLiCRBgfTo2SIx9b7J5cGz7U01nTMb', capa: '/fotos/capa-album-2.jpg' },
-      { titulo: 'Louvor e adoração', data: '', pasta: 'https://drive.google.com/drive/folders/16-UsAGALUD6bzUiENQeV1HqVZnQGuH84', capa: '/fotos/capa-album-1.jpg' },
-    ];
+      { data: '2 de dezembro de 2026', pasta: 'https://drive.google.com/drive/folders/1dnOLiCRBgfTo2SIx9b7J5cGz7U01nTMb', capa: '/fotos/capa-album-2.jpg' },
+      { data: '25 de novembro de 2026', pasta: 'https://drive.google.com/drive/folders/16-UsAGALUD6bzUiENQeV1HqVZnQGuH84', capa: '/fotos/capa-album-1.jpg' },
+    ].map(album => ({ ...album, titulo: album.data, data: 'Culto de quarta-feira' }));
     // =====================================================================
 
     // Page View Router (#inicio, #fotos, #privacidade, #lgpd)
