@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betel — Casa de Deus | Ponto de Pregação em Itaim Paulista</title>
+  <meta name="description" content="Bem-vindo à Betel — Casa de Deus. Ponto de Pregação no Jd. Camargo Novo, Itaim Paulista - SP. Cultos às quartas-feiras às 19h30. Se tem Comunhão, tem Milagre." />
+  <meta name="theme-color" content="#111D30" />
+
+  <!-- Favicon SVG Oficial Betel (Aba do navegador, Favoritos e Barra de Endereço) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23111D30' stroke='%238E8780' stroke-width='4'/%3E%3Cpath d='M26 62 L60 30 L94 62' fill='none' stroke='%23FAF8F5' stroke-width='7' stroke-linecap='square'/%3E%3Ccircle cx='48' cy='64' r='15' fill='none' stroke='%23A8A096' stroke-width='4'/%3E%3Ccircle cx='72' cy='64' r='15' fill='none' stroke='%23FAF8F5' stroke-width='4'/%3E%3Cpath d='M60 51.5 A15 15 0 0 1 60 76.5 A15 15 0 0 1 60 51.5 Z' fill='%23C86446'/%3E%3Cline x1='45' y1='88' x2='75' y2='88' stroke='%23C86446' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <!-- Google Fonts: Classic Serif + Modern Geometric Sans + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            betel: {
+              navy: '#111D30',
+              navyLight: '#18273E',
+              navyCard: '#142238',
+              cream: '#F6F3EE',
+              creamLight: '#FAF8F5',
+              terracotta: '#C86446',
+              terracottaGlow: '#DF7A5B',
+              taupe: '#8E8780',
+              taupeLight: '#A8A096',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'glow-terracotta': '0 0 36px -6px rgba(200, 100, 70, 0.45)',
+            'glow-navy': '0 24px 60px -15px rgba(10, 17, 30, 0.7)',
+            'glass-light': '0 18px 45px -15px rgba(17, 29, 48, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-navy: #111D30;
+      --bg-cream: #F6F3EE;
+      --accent-terracotta: #C86446;
+      --accent-taupe: #8E8780;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--bg-cream);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Architectural Blueprint Grid Background (Futuristic + Classic) */
+    .architectural-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(142, 135, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(142, 135, 128, 0.06) 1px, transparent 1px);
+    }
+
+    .architectural-grid-light {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(17, 29, 48, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 29, 48, 0.04) 1px, transparent 1px);
+    }
+
+    /* Ambient Terracotta Glow */
+    .ambient-terracotta {
+      background: radial-gradient(circle, rgba(200, 100, 70, 0.24) 0%, rgba(200, 100, 70, 0.05) 45%, transparent 72%);
+    }
+
+    /* Modern Glassmorphic Cards with Interactive Cursor Spotlight */
+    .glass-dark {
+      position: relative;
+      background: linear-gradient(155deg, rgba(28, 44, 68, 0.72) 0%, rgba(16, 28, 46, 0.86) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(142, 135, 128, 0.24);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-dark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(200, 100, 70, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass-dark:hover::before {
+      opacity: 1;
+    }
+
+    .glass-dark:hover {
+      border-color: rgba(200, 100, 70, 0.58);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.55), 0 0 28px -8px rgba(200, 100, 70, 0.28);
+    }
+
+    .glass-light {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(17, 29, 48, 0.09);
+      box-shadow: 0 12px 34px -14px rgba(17, 29, 48, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-light:hover {
+      border-color: rgba(200, 100, 70, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -16px rgba(17, 29, 48, 0.14);
+    }
+
+    /* Subtle Seal & Orbit Motion */
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; filter: drop-shadow(0 0 8px rgba(200, 100, 70, 0.65)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(223, 122, 91, 0.95)); }
+    }
+
+    .seal-ring-spin {
+      transform-origin: 200px 200px;
+      animation: slowRotate 90s linear infinite;
+    }
+
+    .vesica-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Momentos no Culto — faixa de fotos rolando na horizontal */
+    .momentos-viewport {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+              mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .momentos-track {
+      display: flex;
+      width: max-content;
+      animation: momentosScroll 40s linear infinite;
+    }
+
+    .momentos-viewport:hover .momentos-track,
+    .momentos-viewport:focus-within .momentos-track,
+    .momentos-track.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes momentosScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .momento-card {
+      position: relative;
+      flex: 0 0 auto;
+      height: clamp(300px, 52vh, 440px);
+      aspect-ratio: 4 / 3; /* cada foto define a sua proporção no próprio cartão */
+      margin-right: 1.25rem;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(142, 135, 128, 0.3);
+      background: linear-gradient(155deg, #1C2C44 0%, #101C2E 100%);
+      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.6);
+    }
+
+    .momento-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .momento-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .momento-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: rgba(168, 160, 150, 0.75);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .momentos-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+      .momentos-track {
+        animation: none;
+      }
+      .momento-card {
+        scroll-snap-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-betel-terracotta selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-notification" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-betel-navyLight/95 border border-betel-terracotta/60 text-betel-cream px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-betel-terracotta animate-ping"></span>
+      <span id="toast-message" class="text-sm font-medium">Ação concluída com sucesso.</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR (Glassmorphic Sticky Header)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-betel-navy/85 backdrop-blur-xl border-b border-betel-taupe/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Betel Horizontal Brand Mark -->
+      <a href="#inicio" onclick="navigateToView('inicio')" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="relative w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-11 h-11 overflow-visible" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#18273E" stroke="#8E8780" stroke-width="1.5" />
+            <circle cx="50" cy="50" r="41" fill="none" stroke="#8E8780" stroke-width="0.75" stroke-dasharray="2 3" />
+            <!-- Architectural Roof Chevron -->
+            <path d="M24 54 L50 29 L76 54" fill="none" stroke="#FAF8F5" stroke-width="4.5" stroke-linecap="square" />
+            <!-- Interlocking Circles -->
+            <circle cx="43" cy="54" r="11" fill="none" stroke="#A8A096" stroke-width="2.5" />
+            <circle cx="57" cy="54" r="11" fill="none" stroke="#FAF8F5" stroke-width="2.5" />
+            <!-- Glowing Terracotta Vesica Piscis Intersection -->
+            <path d="M50 45.2 A11 11 0 0 1 50 62.8 A11 11 0 0 1 50 45.2 Z" fill="#C86446" class="vesica-glow" />
+            <!-- Bottom Terracotta Accent Line -->
+            <line x1="36" y1="74" x2="64" y2="74" stroke="#C86446" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display italic font-bold text-2xl sm:text-[26px] leading-none text-betel-cream tracking-tight group-hover:text-white transition-colors">
+            Betel
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.28em] text-betel-taupeLight mt-1">
+            CASA DE DEUS
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-betel-cream/85 whitespace-nowrap">
+        <a href="#recepcao" onclick="navigateToView('inicio', 'recepcao')" class="hover:text-betel-terracotta transition-colors">Recepção</a>
+        <a href="#quem-somos" onclick="navigateToView('inicio', 'quem-somos')" class="hover:text-betel-terracotta transition-colors">Quem Somos</a>
+        <a href="#cultos" onclick="navigateToView('cultos')" id="nav-link-cultos" class="px-2.5 py-1 rounded-lg hover:text-betel-terracotta transition-colors">Cultos Anteriores</a>
+        <a href="#canais" onclick="navigateToView('inicio', 'canais')" class="hover:text-betel-terracotta transition-colors">Canais &amp; Oração</a>
+        <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')" class="hover:text-betel-terracotta transition-colors">Como Chegar</a>
+        <span class="hidden xl:block h-4 w-[1px] bg-betel-taupe/30"></span>
+        <a href="#privacidade" onclick="navigateToView('privacidade')" id="nav-link-privacidade" class="hidden xl:inline-block px-2.5 py-1 rounded-lg hover:text-betel-terracotta transition-colors">Privacidade</a>
+        <a href="#lgpd" onclick="navigateToView('lgpd')" id="nav-link-lgpd" class="hidden xl:inline-block px-2.5 py-1 rounded-lg hover:text-betel-terracotta transition-colors">LGPD</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://wa.me/5511915143083?text=Ol%C3%A1%2C%20Betel!%20Gostaria%20de%20fazer%20um%20pedido%20de%20ora%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-betel-terracotta hover:bg-betel-terracottaGlow text-white text-xs sm:text-sm font-semibold tracking-wide shadow-glow-terracotta transition-all">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Pedir Oração</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl border border-betel-taupe/30 text-betel-cream hover:border-betel-terracotta transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-betel-navyLight/95 backdrop-blur-xl border-b border-betel-taupe/20 px-6 py-5 space-y-3">
+      <a href="#inicio" onclick="navigateToView('inicio')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Início &amp; Recepção Digital</a>
+      <a href="#quem-somos" onclick="navigateToView('inicio', 'quem-somos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Quem Somos</a>
+      <a href="#momentos" onclick="navigateToView('inicio', 'momentos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Momentos no Culto</a>
+      <a href="#cultos" onclick="navigateToView('cultos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Cultos Anteriores</a>
+      <a href="#fases" onclick="navigateToView('inicio', 'fases')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Um Lugar Para Cada Fase</a>
+      <a href="#canais" onclick="navigateToView('inicio', 'canais')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">YouTube, Redes &amp; Oração</a>
+      <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Horários &amp; Como Chegar</a>
+      <div class="pt-3 border-t border-betel-taupe/20 grid grid-cols-2 gap-3">
+        <a href="#privacidade" onclick="navigateToView('privacidade')" class="py-2.5 px-3 rounded-xl bg-white/5 border border-betel-taupe/25 text-center text-sm font-semibold text-betel-cream hover:border-betel-terracotta">
+          Política de Privacidade
+        </a>
+        <a href="#lgpd" onclick="navigateToView('lgpd')" class="py-2.5 px-3 rounded-xl bg-white/5 border border-betel-taupe/25 text-center text-sm font-semibold text-betel-cream hover:border-betel-terracotta">
+          Portal LGPD
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN LANDING PAGE VIEW (#inicio)
+  ====================================================================== -->
+  <main id="view-inicio">
+  <!-- =====================================================================
+       2. HERO SECTION — DIGITAL RECEPTION HUB
+  ====================================================================== -->
+  <section id="recepcao" class="relative min-h-[calc(100vh-5rem)] flex items-center py-14 sm:py-20 architectural-grid overflow-hidden">
+    
+    <!-- Ambient Architectural Watermark (Inspired by betel-tv-fundo-com-marca.png) -->
+    <div class="pointer-events-none absolute -top-24 right-[-10%] w-[640px] h-[640px] ambient-terracotta rounded-full blur-2xl"></div>
+    <svg viewBox="0 0 600 600" class="pointer-events-none hidden md:block absolute right-[-4%] top-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-20" aria-hidden="true">
+      <circle cx="255" cy="300" r="145" fill="none" stroke="#8E8780" stroke-width="1.2" />
+      <circle cx="345" cy="300" r="145" fill="none" stroke="#8E8780" stroke-width="1.2" />
+      <path d="M120 430 L300 245 L480 430" fill="none" stroke="#C86446" stroke-width="2" />
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Column: Editorial Headline + Quick Reception Hub -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          
+          <!-- Top Eyebrow Pill + Live Service Status -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-betel-navyLight/90 border border-betel-taupe/35 text-xs font-semibold uppercase tracking-[0.2em] text-betel-cream/90 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-betel-terracotta"></span>
+              <span>Recepção Digital • Itaim Paulista</span>
+            </div>
+            <div id="live-service-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-betel-terracotta/15 border border-betel-terracotta/40 text-xs font-mono text-betel-terracottaGlow">
+              <i class="fa-regular fa-clock text-[11px]"></i>
+              <span id="live-service-text">Culto: Quartas às 19h30</span>
+            </div>
+          </div>
+
+          <!-- Classic Editorial Display Title -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] font-bold leading-[1.08] tracking-tight text-white">
+            Se tem <span class="italic text-betel-terracottaGlow font-semibold">Comunhão</span>,<br class="hidden sm:inline" />
+            tem <span class="italic text-betel-cream underline decoration-betel-terracotta/70 decoration-2 underline-offset-8">Milagre</span>.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-betel-cream/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Bem-vindo à <strong class="font-semibold text-white">Betel — Casa de Deus</strong>. Um ponto de pregação de portas abertas para famílias, casais e jovens no Jd. Camargo Novo. Conecte-se aos nossos canais oficiais, envie seu pedido de oração ou planeje sua visita.
+          </p>
+
+          <!-- Primary CTA Buttons + Quick Ride Shortcuts (Uber & 99) -->
+          <div class="space-y-3 pt-1">
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a href="#como-chegar"
+                 class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-sm sm:text-base shadow-glow-terracotta flex items-center justify-center gap-2.5 transition-all">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Quero Visitar</span>
+              </a>
+
+              <a href="https://www.youtube.com/@pontodepregacaocasadedeus" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-betel-navyLight/90 hover:bg-betel-navyCard border border-betel-taupe/40 hover:border-betel-terracotta text-betel-cream font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all">
+                <i class="fa-brands fa-youtube text-betel-terracottaGlow text-lg"></i>
+                <span>Canal do YouTube</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-betel-taupeLight mr-1">
+                Ir de app:
+              </span>
+              <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Ponto%20de%20Prega%C3%A7%C3%A3o%20Betel%20%E2%80%94%20Casa%20de%20Deus&dropoff%5Bformatted_address%5D=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-betel-taupe/35 hover:border-betel-terracotta text-white text-xs font-semibold inline-flex items-center gap-2 transition-all">
+                <i class="fa-brands fa-uber text-betel-terracottaGlow text-sm"></i>
+                <span>Uber</span>
+              </a>
+              <a href="https://99app.com/rider/pickup?address=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 text-xs font-semibold inline-flex items-center gap-2 transition-all">
+                <i class="fa-solid fa-car text-amber-300 text-xs"></i>
+                <span>99</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- FUTURISTIC DIGITAL RECEPTION HUB (4 Quick Distribution Tiles) -->
+          <div class="pt-4">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-betel-taupeLight mb-3.5">
+              Acesso Rápido • Central de Conexão Betel
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Tile 1: Canal de Oração -->
+              <a href="https://wa.me/5511915143083?text=Ol%C3%A1%2C%20Betel!%20Gostaria%20de%20enviar%20um%20pedido%20de%20ora%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"
+                 class="glass-dark rounded-2xl p-4 flex flex-col items-start justify-between text-left group">
+                <div class="w-10 h-10 rounded-xl bg-betel-terracotta/20 border border-betel-terracotta/40 flex items-center justify-center text-betel-terracottaGlow mb-3 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-hands-praying text-lg"></i>
+                </div>
+                <div>
+                  <span class="block text-sm font-semibold text-white">Canal de Oração</span>
+                  <span class="block text-[11px] text-betel-taupeLight mt-0.5">WhatsApp Direto</span>
+                </div>
+              </a>
+
+              <!-- Tile 2: YouTube -->
+              <a href="https://www.youtube.com/@pontodepregacaocasadedeus" target="_blank" rel="noopener noreferrer"
+                 class="glass-dark rounded-2xl p-4 flex flex-col items-start justify-between text-left group">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-betel-taupe/30 flex items-center justify-center text-betel-cream mb-3 group-hover:scale-110 transition-transform">
+                  <i class="fa-brands fa-youtube text-lg text-red-400"></i>
+                </div>
+                <div>
+                  <span class="block text-sm font-semibold text-white">YouTube</span>
+                  <span class="block text-[11px] text-betel-taupeLight mt-0.5">Cultos &amp; Palavra</span>
+                </div>
+              </a>
+
+              <!-- Tile 3: Instagram -->
+              <a href="https://www.instagram.com/pontodepregacaobetel/" target="_blank" rel="noopener noreferrer"
+                 class="glass-dark rounded-2xl p-4 flex flex-col items-start justify-between text-left group">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-betel-taupe/30 flex items-center justify-center text-betel-cream mb-3 group-hover:scale-110 transition-transform">
+                  <i class="fa-brands fa-instagram text-lg text-pink-400"></i>
+                </div>
+                <div>
+                  <span class="block text-sm font-semibold text-white">Instagram</span>
+                  <span class="block text-[11px] text-betel-taupeLight mt-0.5">@pontodepregacaobetel</span>
+                </div>
+              </a>
+
+              <!-- Tile 4: Cultos & Local -->
+              <a href="#como-chegar"
+                 class="glass-dark rounded-2xl p-4 flex flex-col items-start justify-between text-left group">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-betel-taupe/30 flex items-center justify-center text-betel-cream mb-3 group-hover:scale-110 transition-transform">
+                  <i class="fa-regular fa-clock text-lg text-betel-terracottaGlow"></i>
+                </div>
+                <div>
+                  <span class="block text-sm font-semibold text-white">Quartas • 19h30</span>
+                  <span class="block text-[11px] text-betel-taupeLight mt-0.5">Jd. Camargo Novo</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Authentic Circular Betel Seal Emblem -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-full max-w-[360px] sm:max-w-[420px] aspect-square flex items-center justify-center">
+            <!-- Outer Futuristic Halo Ring -->
+            <div class="absolute inset-0 rounded-full border border-betel-terracotta/25 scale-105 animate-pulse"></div>
+            <div class="absolute inset-4 rounded-full bg-betel-terracotta/10 blur-2xl"></div>
+
+            <!-- High-Precision SVG Seal -->
+            <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Selo Oficial Ponto de Pregação Betel - Casa de Deus - Se tem comunhão, tem milagre">
+              <defs>
+                <!-- Curved Text Paths -->
+                <path id="topArcPath" d="M 62,200 A 138,138 0 1,1 338,200" />
+                <path id="bottomArcPath" d="M 52,205 A 148,148 0 0,0 348,205" />
+                <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#DF7A5B" stop-opacity="1" />
+                  <stop offset="65%" stop-color="#C86446" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#C86446" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Outer Taupe Metallic Ring -->
+              <circle cx="200" cy="200" r="192" fill="#928B84" stroke="#756E68" stroke-width="2" />
+
+              <!-- Precision Tick Marks Ring -->
+              <circle cx="200" cy="200" r="184" fill="none" stroke="#111D30" stroke-width="2.5" stroke-dasharray="1.8 6.2" class="seal-ring-spin" />
+
+              <!-- Deep Navy Band -->
+              <circle cx="200" cy="200" r="172" fill="#132238" stroke="#FAF8F5" stroke-width="1.2" />
+
+              <!-- Left & Right Terracotta Luminous Nodes -->
+              <circle cx="48" cy="200" r="9" fill="url(#dotGlow)" />
+              <circle cx="48" cy="200" r="4.5" fill="#C86446" />
+              <circle cx="352" cy="200" r="9" fill="url(#dotGlow)" />
+              <circle cx="352" cy="200" r="4.5" fill="#C86446" />
+
+              <!-- Top Curved Typography -->
+              <text fill="#FAF8F5" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="3.5">
+                <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">
+                  PONTO DE PREGAÇÃO
+                </textPath>
+              </text>
+
+              <!-- Bottom Curved Typography -->
+              <text fill="#FAF8F5" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">
+                <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">
+                  SE TEM COMUNHÃO, TEM MILAGRE
+                </textPath>
+              </text>
+
+              <!-- Inner Cream Medallion with Terracotta & Taupe Borders -->
+              <circle cx="200" cy="200" r="126" fill="#F6F3EE" stroke="#C86446" stroke-width="3" />
+              <circle cx="200" cy="200" r="119" fill="none" stroke="#8E8780" stroke-width="0.9" />
+
+              <!-- Architectural House Roof (Chevron) -->
+              <path d="M 134,186 L 200,132 L 266,186" fill="none" stroke="#111D30" stroke-width="8" stroke-linecap="square" />
+
+              <!-- Left & Right Vertical House Pillars -->
+              <line x1="145" y1="194" x2="145" y2="215" stroke="#8E8780" stroke-width="2.2" />
+              <line x1="255" y1="194" x2="255" y2="215" stroke="#8E8780" stroke-width="2.2" />
+
+              <!-- Interlocking Circles (Communion Symbol) -->
+              <circle cx="186" cy="176" r="19" fill="none" stroke="#8E8780" stroke-width="3.2" />
+              <circle cx="214" cy="176" r="19" fill="none" stroke="#111D30" stroke-width="3.2" />
+              <!-- Terracotta Intersection Lens -->
+              <path d="M 200,162.8 A 19,19 0 0,1 200,189.2 A 19,19 0 0,1 200,162.8 Z" fill="#C86446" class="vesica-glow" />
+
+              <!-- Classic Italic Wordmark "Betel" -->
+              <text x="200" y="236" text-anchor="middle" fill="#111D30" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="46" letter-spacing="-0.5">
+                Betel
+              </text>
+
+              <!-- Subtitle "CASA DE DEUS" -->
+              <text x="200" y="257" text-anchor="middle" fill="#111D30" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" letter-spacing="4.2">
+                CASA DE DEUS
+              </text>
+
+              <!-- Bottom Ornamental Line with Terracotta Dot -->
+              <line x1="158" y1="276" x2="190" y2="276" stroke="#8E8780" stroke-width="1.3" />
+              <circle cx="200" cy="276" r="3.2" fill="#C86446" />
+              <line x1="210" y1="276" x2="242" y2="276" stroke="#8E8780" stroke-width="1.3" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. QUEM SOMOS & NOSSO ENCONTRO (Classic Warm Cream Editorial Section)
+  ====================================================================== -->
+  <section id="quem-somos" class="relative py-20 sm:py-28 bg-betel-cream text-betel-navy architectural-grid-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Column: Identity Story -->
+        <div class="lg:col-span-6 space-y-6 reveal-up">
+          <div class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.26em] text-betel-terracotta">
+            <span class="w-8 h-[2px] bg-betel-terracotta"></span>
+            <span>Quem Somos</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-betel-navy">
+            Betel quer dizer <span class="italic text-betel-terracotta">“Casa de Deus”</span>.
+          </h2>
+
+          <p class="text-base sm:text-lg text-betel-navy/80 leading-relaxed">
+            Somos um Ponto de Pregação independente, feito de pessoas que acreditam que a vida muda quando a gente caminha junto.
+          </p>
+
+          <p class="text-base text-betel-navy/75 leading-relaxed">
+            Cultos, momentos de louvor e encontros especiais, como o <strong>Culto das Crianças</strong>, fazem parte da nossa caminhada. Aqui, a comunhão não é só uma palavra: é o que abre espaço para o milagre.
+          </p>
+
+          <!-- Three Pillars Tags (Louvor, Palavra, Comunhão) -->
+          <div class="pt-3 flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-full bg-betel-navy text-betel-cream text-xs font-semibold uppercase tracking-widest flex items-center gap-2">
+              <i class="fa-solid fa-music text-betel-terracottaGlow"></i> Louvor
+            </span>
+            <span class="px-4 py-2 rounded-full bg-betel-navy text-betel-cream text-xs font-semibold uppercase tracking-widest flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-betel-terracottaGlow"></i> Palavra
+            </span>
+            <span class="px-4 py-2 rounded-full bg-betel-navy text-betel-cream text-xs font-semibold uppercase tracking-widest flex items-center gap-2">
+              <i class="fa-solid fa-people-group text-betel-terracottaGlow"></i> Comunhão
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Nosso Encontro Bento Card -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="rounded-3xl bg-betel-navy text-betel-cream p-8 sm:p-10 shadow-glow-navy border border-betel-taupe/30 relative overflow-hidden">
+            <!-- Decorative Corner Interlocking Circles -->
+            <div class="pointer-events-none absolute -right-12 -bottom-12 w-48 h-48 rounded-full border border-betel-terracotta/25"></div>
+            <div class="pointer-events-none absolute -right-4 -bottom-12 w-48 h-48 rounded-full border border-betel-taupe/20"></div>
+
+            <div class="flex items-center justify-between border-b border-betel-taupe/20 pb-5 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-betel-terracottaGlow">Nosso Encontro</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Toda Quarta-feira</h3>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-betel-terracotta text-white font-mono font-bold text-lg sm:text-xl shadow-glow-terracotta">
+                19H30
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-betel-taupe/30 flex items-center justify-center text-betel-terracottaGlow shrink-0 mt-0.5">
+                  <i class="fa-solid fa-map-pin"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-white text-base">Rua Monte Taó, 51 - Fundos</p>
+                  <p class="text-sm text-betel-cream/75">Jd. Camargo Novo — Itaim Paulista, São Paulo - SP</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-white/5 border border-betel-taupe/30 flex items-center justify-center text-betel-terracottaGlow shrink-0 mt-0.5">
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-white text-base">Famílias, casais e jovens</p>
+                  <p class="text-sm text-betel-cream/75">Um lugar acolhedor para todas as idades e fases da vida. Venha como você está.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-betel-taupe/20 flex flex-col sm:flex-row gap-3">
+              <a href="#como-chegar"
+                 class="flex-1 py-3.5 px-5 rounded-xl bg-betel-cream text-betel-navy hover:bg-white font-semibold text-sm text-center transition-colors">
+                Como chegar
+              </a>
+              <a href="https://wa.me/5511915143083?text=Ol%C3%A1%2C%20Betel!%20Gostaria%20de%20saber%20mais%20sobre%20os%20cultos%20de%20quarta-feira." target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-betel-taupe/35 text-white font-semibold text-sm text-center transition-colors">
+                Falar com a gente
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3.1 MOMENTOS NO CULTO (5 fotos rolando na horizontal + Cultos Anteriores)
+       Para trocar as fotos: substitua os arquivos em /fotos (culto-1.jpg ... culto-5.jpg)
+  ====================================================================== -->
+  <section id="momentos" class="relative py-20 sm:py-24 bg-betel-navy architectural-grid overflow-hidden border-t border-betel-taupe/20">
+    <div class="pointer-events-none absolute -top-24 left-[-6%] w-[460px] h-[460px] ambient-terracotta rounded-full blur-3xl"></div>
+
+    <div class="relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12 reveal-up">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.26em] text-betel-terracottaGlow">
+            <span class="w-8 h-[2px] bg-betel-terracotta"></span>
+            <span>Momentos no Culto</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3 leading-tight">
+            Um pouco do que vivemos <span class="italic text-betel-terracottaGlow">juntos</span>
+          </h2>
+          <p class="text-sm sm:text-base text-betel-cream/75 mt-3 leading-relaxed">
+            Louvor, Palavra e comunhão a cada quarta-feira. Veja alguns registros dos nossos encontros e reviva as ministrações.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Faixa de fotos (rola sozinha; pausa ao passar o mouse ou tocar) -->
+      <div class="momentos-viewport reveal-up" id="momentos-viewport" aria-label="Fotos de momentos nos cultos da Betel">
+        <div class="momentos-track" id="momentos-track">
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-1.jpg" alt="Momento de louvor no culto da Betel" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 675 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-2.jpg" alt="Pregação da Palavra no culto da Betel" width="675" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 1200 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-3.jpg" alt="Momento de oração com a igreja reunida" width="1200" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 675 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-4.jpg" alt="Músico ao teclado durante o louvor" width="675" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+            <figure class="momento-card" style="aspect-ratio: 506 / 900">
+              <div class="momento-placeholder" aria-hidden="true"><i class="fa-solid fa-camera text-2xl"></i></div>
+              <img src="/fotos/culto-5.jpg" alt="Adoração com as mãos levantadas no culto" width="506" height="900" loading="lazy" decoding="async" onerror="this.remove()" />
+            </figure>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 reveal-up">
+        <a href="#cultos" onclick="navigateToView('cultos')"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-sm sm:text-base shadow-glow-terracotta transition-all">
+          <i class="fa-solid fa-circle-play text-lg"></i>
+          <span>Assistir cultos anteriores</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <a href="https://www.instagram.com/pontodepregacaobetel/" target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-betel-taupe/35 text-white font-semibold text-sm transition-colors">
+          <i class="fa-brands fa-instagram text-lg"></i>
+          <span>Mais fotos no Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. UM LUGAR PARA CADA FASE (Famílias, Casais, Jovens)
+  ====================================================================== -->
+  <section id="fases" class="py-20 sm:py-24 bg-betel-creamLight text-betel-navy border-t border-betel-navy/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-[0.26em] text-betel-terracotta">Comunidade Viva</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-betel-navy mt-2">
+          Um lugar para <span class="italic text-betel-terracotta">cada fase</span>
+        </h2>
+        <p class="text-sm sm:text-base text-betel-navy/75 mt-3">
+          Louvor, Palavra e gente reunida: caminhamos lado a lado fortalecendo cada geração.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Card 1: Famílias -->
+        <div class="glass-light rounded-3xl p-8 reveal-up">
+          <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+            <i class="fa-solid fa-house-chimney-window text-xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Famílias</h3>
+          <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">
+            Um ambiente acolhedor para crescer na fé juntos, das crianças aos mais velhos, com encontros especiais como o Culto das Crianças.
+          </p>
+        </div>
+
+        <!-- Card 2: Casais -->
+        <div class="glass-light rounded-3xl p-8 reveal-up">
+          <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+            <i class="fa-solid fa-ring text-xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Casais</h3>
+          <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">
+            Encontros para fortalecer o casamento, cultivar o diálogo e construir um lar firme na Palavra e na comunhão.
+          </p>
+        </div>
+
+        <!-- Card 3: Jovens -->
+        <div class="glass-light rounded-3xl p-8 reveal-up">
+          <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+            <i class="fa-solid fa-fire-flame-curved text-xl"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Jovens</h3>
+          <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">
+            Uma geração que quer viver o propósito de Deus com verdade, amizade sincera e comunhão no dia a dia.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CANAIS DIGITAIS & CANAL DE ORAÇÃO INTERATIVO (Futuristic Navy Hub)
+  ====================================================================== -->
+  <section id="canais" class="relative py-20 sm:py-28 bg-betel-navy architectural-grid overflow-hidden">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] ambient-terracotta rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-[0.26em] text-betel-terracottaGlow">Ecossistema Digital Betel</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">
+          Não pode vir? Participe de <span class="italic text-betel-terracottaGlow">onde estiver</span>
+        </h2>
+        <p class="text-sm sm:text-base text-betel-cream/75 mt-3">
+          Acompanhe nossas ministrações no YouTube, fique por dentro dos momentos no Instagram ou envie seu pedido de oração diretamente para nossa equipe.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left 7 Cols: Social & Media Channels Bento -->
+        <div class="lg:col-span-7 flex flex-col gap-6 reveal-up">
+          
+          <!-- YouTube Channel Featured Card -->
+          <div class="glass-dark rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-red-300 text-xs font-semibold">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Canal Oficial no YouTube</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Mensagens, Louvor &amp; Cultos</h3>
+              <p class="text-sm text-betel-cream/75 leading-relaxed max-w-md">
+                Assista às pregações da Palavra, momentos de adoração e palavras edificantes no nosso canal oficial <strong class="text-white">@pontodepregacaocasadedeus</strong>.
+              </p>
+            </div>
+            <a href="https://www.youtube.com/@pontodepregacaocasadedeus" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto shrink-0 px-6 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all">
+              <i class="fa-solid fa-play"></i>
+              <span>Acessar YouTube</span>
+            </a>
+          </div>
+
+          <!-- Instagram & Community Cards Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
+            <!-- Instagram Card -->
+            <div class="glass-dark rounded-3xl p-7 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-500/20 border border-pink-400/30 flex items-center justify-center text-pink-300">
+                  <i class="fa-brands fa-instagram text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-white">Instagram &amp; Ao Vivo</h3>
+                <p class="text-sm text-betel-cream/75 leading-relaxed">
+                  Acompanhe nossos momentos, fotos dos cultos, avisos e transmissões pelo <strong class="text-white">@pontodepregacaobetel</strong>.
+                </p>
+              </div>
+              <div class="pt-6">
+                <a href="https://www.instagram.com/pontodepregacaobetel/" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-betel-terracotta text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                  <span>Seguir no Instagram</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- WhatsApp Direct Reception Card -->
+            <div class="glass-dark rounded-3xl p-7 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                  <i class="fa-brands fa-whatsapp text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-white">Recepção WhatsApp</h3>
+                <p class="text-sm text-betel-cream/75 leading-relaxed">
+                  Fale diretamente conosco para tirar dúvidas sobre os encontros ou solicitar apoio pastoral.
+                </p>
+                <p class="font-mono text-sm text-betel-terracottaGlow font-semibold pt-1">
+                  (11) 91514-3083
+                </p>
+              </div>
+              <div class="pt-6">
+                <a href="https://wa.me/5511915143083?text=Ol%C3%A1%2C%20Betel!%20Tenho%20uma%20d%C3%BAvida%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                  <span>Tirar uma dúvida</span>
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Prayer Channel Builder -->
+        <div class="lg:col-span-5 reveal-up">
+          <div class="h-full glass-dark rounded-3xl p-7 sm:p-9 border border-betel-terracotta/45 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-bold uppercase tracking-wider">
+                  <i class="fa-solid fa-hands-praying"></i> Canal de Oração
+                </span>
+                <span class="text-xs text-betel-taupeLight">Sigilo &amp; Carinho</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Você não está sozinho</h3>
+              <p class="text-sm text-betel-cream/75 mt-2 leading-relaxed">
+                Precisa de oração pela sua família, saúde ou uma causa especial? Escreva abaixo e envie diretamente para nossa equipe de intercessão no WhatsApp.
+              </p>
+
+              <!-- Interactive Prayer Form -->
+              <div class="space-y-4 mt-6">
+                <div>
+                  <label for="prayer-name" class="block text-xs font-semibold uppercase tracking-wider text-betel-taupeLight mb-1.5">Seu Nome (opcional)</label>
+                  <input id="prayer-name" type="text" placeholder="Ex.: Maria Silva"
+                         class="w-full px-4 py-3 rounded-xl bg-betel-navy/80 border border-betel-taupe/35 text-sm text-white placeholder-betel-taupe focus:outline-none focus:border-betel-terracotta transition-colors" />
+                </div>
+
+                <div>
+                  <label for="prayer-topic" class="block text-xs font-semibold uppercase tracking-wider text-betel-taupeLight mb-1.5">Motivo</label>
+                  <select id="prayer-topic"
+                          class="w-full px-4 py-3 rounded-xl bg-betel-navy/80 border border-betel-taupe/35 text-sm text-white focus:outline-none focus:border-betel-terracotta transition-colors">
+                    <option value="Pedido de Oração">Pedido de Oração</option>
+                    <option value="Oração pela Família / Casamento">Oração pela Família / Casamento</option>
+                    <option value="Oração por Saúde">Oração por Saúde</option>
+                    <option value="Agradecimento / Testemunho">Agradecimento / Testemunho</option>
+                    <option value="Dúvida sobre a Igreja">Dúvida sobre a Igreja</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="prayer-message" class="block text-xs font-semibold uppercase tracking-wider text-betel-taupeLight mb-1.5">Sua Mensagem</label>
+                  <textarea id="prayer-message" rows="3" placeholder="Compartilhe seu pedido de oração..."
+                            class="w-full px-4 py-3 rounded-xl bg-betel-navy/80 border border-betel-taupe/35 text-sm text-white placeholder-betel-taupe focus:outline-none focus:border-betel-terracotta transition-colors resize-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-6 space-y-3">
+              <button type="button" onclick="sendPrayerToWhatsApp()"
+                      class="w-full py-4 px-6 rounded-2xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-sm sm:text-base shadow-glow-terracotta flex items-center justify-center gap-2.5 transition-all">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Enviar Pedido de Oração</span>
+              </button>
+              <p class="text-[11px] text-center text-betel-taupeLight">
+                Atendimento direto pelo WhatsApp: (11) 91514-3083 • <a href="#privacidade" onclick="navigateToView('privacidade')" class="underline hover:text-betel-terracottaGlow">Sigilo Pastoral &amp; LGPD</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. COMO CHEGAR & INFORMAÇÕES GERAIS (Location + Interactive Map)
+  ====================================================================== -->
+  <section id="como-chegar" class="py-20 sm:py-28 bg-betel-cream text-betel-navy architectural-grid-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 space-y-6 reveal-up">
+          <div class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.26em] text-betel-terracotta">
+            <span class="w-8 h-[2px] bg-betel-terracotta"></span>
+            <span>Como Chegar</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-betel-navy leading-tight">
+            Estamos esperando <span class="italic text-betel-terracotta">você</span>.
+          </h2>
+
+          <p class="text-base text-betel-navy/80 leading-relaxed">
+            Chegue com calma e venha como você está. Nossa casa está de portas abertas para receber você e sua família.
+          </p>
+
+          <!-- Address & Schedule Box -->
+          <div class="glass-light rounded-2xl p-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-betel-terracotta">Endereço</span>
+              <p class="font-semibold text-betel-navy text-base mt-1">Rua Monte Taó, 51 - Fundos</p>
+              <p class="text-sm text-betel-navy/75">Jd. Camargo Novo — Itaim Paulista, São Paulo - SP</p>
+            </div>
+
+            <div class="pt-3 border-t border-betel-navy/10">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-betel-terracotta">Culto Principal</span>
+              <p class="font-semibold text-betel-navy text-base mt-1">Toda quarta-feira, às 19h30</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bnickname%5D=Ponto%20de%20Prega%C3%A7%C3%A3o%20Betel%20%E2%80%94%20Casa%20de%20Deus&dropoff%5Bformatted_address%5D=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP"
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 px-5 rounded-xl bg-betel-navy hover:bg-betel-navyLight text-white font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 transition-all">
+                <i class="fa-brands fa-uber text-betel-terracottaGlow text-base"></i>
+                <span>Chamar na Uber</span>
+              </a>
+
+              <a href="https://99app.com/rider/pickup?address=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP"
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 px-5 rounded-xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-bold text-sm tracking-wide shadow-glow-terracotta flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-car text-sm"></i>
+                <span>Chamar na 99</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Rua+Monte+Tao+51+Jardim+Camargo+Novo+Itaim+Paulista+Sao+Paulo+SP"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-3.5 px-5 rounded-xl bg-betel-navy hover:bg-betel-navyLight text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-diamond-turn-right text-betel-terracottaGlow"></i>
+                <span>Abrir no Mapa</span>
+              </a>
+
+              <button type="button" onclick="copyAddress()"
+                      class="flex-1 py-3.5 px-5 rounded-xl bg-white hover:bg-betel-creamLight border border-betel-navy/20 text-betel-navy font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                <i class="fa-regular fa-copy text-betel-terracotta"></i>
+                <span>Copiar Endereço</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Map & Arrival Assistance Card -->
+        <div class="lg:col-span-7 reveal-up">
+          <div class="rounded-3xl overflow-hidden bg-betel-navy shadow-glow-navy border border-betel-navy/15">
+            <!-- Google Maps Embed -->
+            <div class="w-full h-[320px] sm:h-[380px] bg-betel-navyLight relative">
+              <iframe
+                title="Mapa de localização Ponto de Pregação Betel - Rua Monte Taó, 51, Itaim Paulista"
+                src="https://www.google.com/maps?q=Rua+Monte+Ta%C3%B3,+51,+Itaim+Paulista,+S%C3%A3o+Paulo+-+SP&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+
+            <!-- Arrival Help Footer inside Map Card -->
+            <div class="p-6 sm:p-8 bg-betel-navyLight/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-betel-taupe/20">
+              <div>
+                <p class="font-serif text-xl font-bold text-white">Precisa de ajuda para chegar?</p>
+                <p class="text-xs text-betel-cream/75 mt-0.5">Fale com nossa equipe de recepção no WhatsApp.</p>
+              </div>
+              <a href="https://wa.me/5511915143083?text=Ol%C3%A1%2C%20Betel!%20Gostaria%20de%20ajuda%20para%20chegar%20ao%20Ponto%20de%20Prega%C3%A7%C3%A3o%20na%20Rua%20Monte%20Ta%C3%B3%2C%2051."
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto py-3 px-5 rounded-xl bg-betel-cream text-betel-navy hover:bg-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all shrink-0">
+                <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+                <span>Pedir ajuda no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- =====================================================================
+       DEDICATED PAGE 0: CULTOS ANTERIORES (#cultos)
+       Para adicionar um culto: edite a lista CULTOS_ANTERIORES no <script> do fim da página.
+  ====================================================================== -->
+  <section id="view-cultos" class="hidden min-h-screen">
+    <div class="relative py-16 sm:py-24 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 right-[-8%] w-[480px] h-[480px] ambient-terracotta rounded-full blur-2xl"></div>
+      <svg viewBox="0 0 400 400" class="pointer-events-none hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[320px] h-[320px] opacity-15" aria-hidden="true">
+        <circle cx="175" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <circle cx="225" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <path d="M90 280 L200 175 L310 280" fill="none" stroke="#C86446" stroke-width="2.5" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <button type="button" onclick="navigateToView('inicio')"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-xs font-semibold text-betel-cream hover:text-white">
+            <i class="fa-solid fa-arrow-left text-betel-terracotta"></i>
+            <span>Voltar para a Recepção Digital</span>
+          </button>
+
+          <a href="https://www.youtube.com/@pontodepregacaocasadedeus?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/15 border border-red-400/40 text-xs font-semibold text-red-300 hover:bg-red-600 hover:text-white transition-all">
+            <i class="fa-brands fa-youtube"></i>
+            <span>Inscrever-se no canal</span>
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-betel-navyLight border border-betel-taupe/30 text-xs font-semibold uppercase tracking-widest text-betel-terracottaGlow mb-4">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Reviva as ministrações</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Cultos <span class="italic text-betel-terracottaGlow">Anteriores</span>
+        </h1>
+        <p class="text-base sm:text-lg text-betel-cream/80 mt-4 max-w-3xl leading-relaxed font-light">
+          Perdeu um encontro ou quer ouvir de novo? Assista às pregações, aos momentos de louvor e às transmissões do <strong class="text-white font-semibold">Ponto de Pregação Betel — Casa de Deus</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="py-16 sm:py-20 bg-betel-cream text-betel-navy architectural-grid-light">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Player com os envios mais recentes do canal (aparece quando YOUTUBE_CHANNEL_ID é preenchido) -->
+        <div id="cultos-player-wrap" class="hidden">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Mais recentes no canal</h2>
+          <div class="rounded-3xl overflow-hidden bg-betel-navy border border-betel-navy/10 shadow-glow-navy aspect-video">
+            <iframe id="cultos-player" class="w-full h-full" title="Cultos mais recentes da Betel no YouTube" loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- Lista de cultos (gerada a partir de CULTOS_ANTERIORES) -->
+        <div id="cultos-list-wrap" class="hidden">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Escolha um culto</h2>
+          <div id="cultos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+
+        <!-- Atalhos para o canal -->
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Tudo no nosso canal</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/streams" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
+              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+                <i class="fa-solid fa-tower-broadcast text-xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Cultos transmitidos</h3>
+              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Todas as transmissões ao vivo que ficaram gravadas, da mais recente à mais antiga.</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver transmissões <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </a>
+            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/videos" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
+              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+                <i class="fa-solid fa-book-open text-xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Mensagens &amp; Louvor</h3>
+              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Pregações da Palavra, momentos de adoração e palavras edificantes em vídeo.</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver vídeos <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </a>
+            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/playlists" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
+              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
+                <i class="fa-solid fa-layer-group text-xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Playlists</h3>
+              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Conteúdos organizados por tema e por série, para acompanhar na ordem.</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver playlists <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Convite presencial -->
+        <div class="rounded-3xl bg-betel-navy text-betel-cream p-8 sm:p-10 border border-betel-taupe/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-betel-terracottaGlow">Melhor ainda ao vivo</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Toda quarta-feira, às 19h30</h3>
+            <p class="text-sm text-betel-cream/75 mt-2">Rua Monte Taó, 51 - Fundos — Jd. Camargo Novo, Itaim Paulista. Venha como você está.</p>
+          </div>
+          <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')"
+             class="shrink-0 py-3.5 px-6 rounded-xl bg-betel-cream text-betel-navy hover:bg-white font-semibold text-sm text-center transition-colors">
+            Como chegar
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE 1: POLÍTICA DE PRIVACIDADE (#privacidade)
+       Modernized Bento + Sticky Index + Matching Betel Identity
+  ====================================================================== -->
+  <section id="view-privacidade" class="hidden min-h-screen">
+    <!-- Hero Banner (Deep Navy Architectural Identity) -->
+    <div class="relative py-16 sm:py-24 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 right-[-8%] w-[480px] h-[480px] ambient-terracotta rounded-full blur-2xl"></div>
+      <svg viewBox="0 0 400 400" class="pointer-events-none hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[320px] h-[320px] opacity-15" aria-hidden="true">
+        <circle cx="175" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <circle cx="225" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <path d="M90 280 L200 175 L310 280" fill="none" stroke="#C86446" stroke-width="2.5" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Top Breadcrumb & Cross-Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <button type="button" onclick="navigateToView('inicio')"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-xs font-semibold text-betel-cream hover:text-white">
+            <i class="fa-solid fa-arrow-left text-betel-terracotta"></i>
+            <span>Voltar para a Recepção Digital</span>
+          </button>
+
+          <button type="button" onclick="navigateToView('lgpd')"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-betel-terracotta/15 border border-betel-terracotta/45 text-xs font-semibold text-betel-terracottaGlow hover:bg-betel-terracotta hover:text-white transition-all">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Ir para Portal LGPD (Lei 13.709/2018)</span>
+          </button>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-betel-navyLight border border-betel-taupe/30 text-xs font-semibold uppercase tracking-widest text-betel-terracottaGlow mb-4">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Transparência &amp; Cuidado Pastoral</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Política de <span class="italic text-betel-terracottaGlow">Privacidade</span>
+        </h1>
+        <p class="text-base sm:text-lg text-betel-cream/80 mt-4 max-w-3xl leading-relaxed font-light">
+          Transparência, zelo e respeito aos seus dados pessoais no ambiente digital e presencial do <strong class="text-white font-semibold">Ponto de Pregação Betel — Casa de Deus</strong>.
+        </p>
+
+        <!-- Modern Metadata Pills -->
+        <div class="mt-7 flex flex-wrap items-center gap-3 text-xs">
+          <span class="px-3.5 py-1.5 rounded-full bg-betel-navyLight/90 border border-betel-taupe/30 text-betel-cream/90">
+            <strong class="text-betel-terracottaGlow">Vigência:</strong> Novembro de 2026
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-betel-navyLight/90 border border-betel-taupe/30 text-betel-cream/90">
+            <strong class="text-betel-terracottaGlow">Base Legal:</strong> Lei nº 13.709/2018 (LGPD)
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-betel-navyLight/90 border border-betel-taupe/30 text-betel-cream/90">
+            <strong class="text-betel-terracottaGlow">Sede:</strong> Itaim Paulista, São Paulo - SP
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Policy Content with Sticky Quick-Navigation Sidebar -->
+    <div class="py-16 sm:py-20 bg-betel-cream text-betel-navy architectural-grid-light">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Sticky Index (Desktop) -->
+          <aside class="hidden lg:block lg:col-span-4 sticky top-28">
+            <div class="glass-light rounded-3xl p-6 space-y-4">
+              <div class="flex items-center gap-2.5 border-b border-betel-navy/10 pb-3.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-betel-terracotta"></span>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-betel-navy/75">Índice do Documento</span>
+              </div>
+              <nav class="space-y-1.5 text-sm">
+                <a href="#priv-sec-1" class="block px-3 py-2 rounded-xl hover:bg-betel-navy/5 text-betel-navy/85 hover:text-betel-terracotta font-medium transition-colors">01. Controlador &amp; Compromisso</a>
+                <a href="#priv-sec-2" class="block px-3 py-2 rounded-xl hover:bg-betel-navy/5 text-betel-navy/85 hover:text-betel-terracotta font-medium transition-colors">02. Dados Coletados</a>
+                <a href="#priv-sec-3" class="block px-3 py-2 rounded-xl hover:bg-betel-navy/5 text-betel-navy/85 hover:text-betel-terracotta font-medium transition-colors">03. Dados Sensíveis &amp; Crianças</a>
+                <a href="#priv-sec-4" class="block px-3 py-2 rounded-xl hover:bg-betel-navy/5 text-betel-navy/85 hover:text-betel-terracotta font-medium transition-colors">04. Finalidades de Uso</a>
+                <a href="#priv-sec-5" class="block px-3 py-2 rounded-xl hover:bg-betel-navy/5 text-betel-navy/85 hover:text-betel-terracotta font-medium transition-colors">05. Plataformas &amp; Segurança</a>
+              </nav>
+              <div class="pt-3 border-t border-betel-navy/10">
+                <button type="button" onclick="navigateToView('lgpd')"
+                        class="w-full py-3 px-4 rounded-xl bg-betel-navy hover:bg-betel-navyLight text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                  <i class="fa-solid fa-scale-balanced text-betel-terracottaGlow"></i>
+                  <span>Exercer Direitos no Portal LGPD</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Policy Cards -->
+          <div class="lg:col-span-8 space-y-7">
+
+            <!-- Section 1: Identificação do Controlador -->
+            <article id="priv-sec-1" class="glass-light rounded-3xl p-7 sm:p-9 border-l-4 border-l-betel-terracotta scroll-mt-28">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">1</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy">Compromisso Institucional e Controlador</h2>
+              </div>
+              <p class="text-sm sm:text-base text-betel-navy/85 leading-relaxed">
+                O <strong>Ponto de Pregação Betel — Casa de Deus</strong>, instituição religiosa sem fins lucrativos situada na <strong>Rua Monte Taó, 51 - Fundos, Jd. Camargo Novo, Itaim Paulista, São Paulo - SP</strong>, valoriza a confiança de cada visitante, membro, família e jovem que se conecta conosco presencialmente ou através de nossa Recepção Digital.
+              </p>
+              <p class="text-sm sm:text-base text-betel-navy/85 leading-relaxed mt-3">
+                Esta Política de Privacidade explica de forma clara como coletamos, utilizamos, protegemos e respeitamos as informações pessoais compartilhadas conosco, em total consonância com o sigilo pastoral e com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)</strong>.
+              </p>
+            </article>
+
+            <!-- Section 2: Quais Dados Pessoais Coletamos -->
+            <article id="priv-sec-2" class="glass-light rounded-3xl p-7 sm:p-9 scroll-mt-28">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">2</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy">Quais Dados Pessoais Coletamos</h2>
+              </div>
+              <p class="text-sm sm:text-base text-betel-navy/85 leading-relaxed mb-5">
+                Nossa landing page foi projetada com o princípio da <strong>minimização de dados</strong>: coletamos apenas o estritamente necessário para acolher você e atender às suas solicitações voluntárias:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-white border border-betel-taupe/25">
+                  <div class="text-betel-terracotta mb-2"><i class="fa-solid fa-hands-praying text-xl"></i></div>
+                  <h3 class="font-serif text-lg font-bold text-betel-navy">Canal de Oração &amp; Contato</h3>
+                  <p class="text-xs sm:text-sm text-betel-navy/75 mt-1.5 leading-relaxed">
+                    Nome (opcional), número de telefone/WhatsApp e o conteúdo da mensagem ou pedido de intercessão enviado voluntariamente para o número <strong>(11) 91514-3083</strong>.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white border border-betel-taupe/25">
+                  <div class="text-betel-terracotta mb-2"><i class="fa-solid fa-people-roof text-xl"></i></div>
+                  <h3 class="font-serif text-lg font-bold text-betel-navy">Acolhimento &amp; Encontros</h3>
+                  <p class="text-xs sm:text-sm text-betel-navy/75 mt-1.5 leading-relaxed">
+                    Dados básicos de contato fornecidos espontaneamente por visitantes nos cultos de quarta-feira (19h30) ou inscrições em encontros de famílias, casais, jovens e Culto das Crianças.
+                  </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white border border-betel-taupe/25">
+                  <div class="text-betel-terracotta mb-2"><i class="fa-solid fa-globe text-xl"></i></div>
+                  <h3 class="font-serif text-lg font-bold text-betel-navy">Dados Técnicos de Navegação</h3>
+                  <p class="text-xs sm:text-sm text-betel-navy/75 mt-1.5 leading-relaxed">
+                    Registros técnicos padrão de acesso (como tipo de navegador, dispositivo e endereço IP) necessários para o carregamento seguro da página e do mapa incorporado.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 3: Dados Sensíveis e Crianças -->
+            <article id="priv-sec-3" class="glass-light rounded-3xl p-7 sm:p-9 border-l-4 border-l-betel-navy scroll-mt-28">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">3</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy">Proteção Especial a Dados Sensíveis e Crianças</h2>
+              </div>
+              <p class="text-sm sm:text-base text-betel-navy/85 leading-relaxed">
+                Por sermos uma comunidade cristã, entendemos que a participação em nossas atividades e o envio de pedidos de oração podem envolver informações sobre <strong>convicção religiosa</strong> ou situações pessoais de saúde e família (considerados <em>dados pessoais sensíveis</em> pela LGPD). Esses relatos são tratados sob rigoroso <strong>dever de confidencialidade e sigilo pastoral</strong>, restritos exclusivamente à equipe de intercessão e liderança espiritual autorizada.
+              </p>
+              <p class="text-sm sm:text-base text-betel-navy/85 leading-relaxed mt-3">
+                <strong>Culto das Crianças e Menores de Idade:</strong> Qualquer registro cadastral para participação de crianças ou adolescentes em atividades internas da igreja é realizado exclusivamente mediante o <strong>consentimento específico e destacado de pelo menos um dos pais ou responsável legal</strong>.
+              </p>
+            </article>
+
+            <!-- Section 4: Finalidades do Tratamento -->
+            <article id="priv-sec-4" class="glass-light rounded-3xl p-7 sm:p-9 scroll-mt-28">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">4</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy">Para Quais Finalidades Utilizamos Seus Dados</h2>
+              </div>
+              <ul class="space-y-3 text-sm sm:text-base text-betel-navy/85">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-betel-terracotta mt-1"></i>
+                  <span><strong>Intercessão e Acompanhamento Pastoral:</strong> Orar pelos pedidos enviados e oferecer apoio espiritual e humano quando solicitado.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-betel-terracotta mt-1"></i>
+                  <span><strong>Comunicação e Acolhimento:</strong> Responder dúvidas sobre horários de culto, localização em Itaim Paulista e agenda de encontros.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-betel-terracotta mt-1"></i>
+                  <span><strong>Organização Interna da Comunidade:</strong> Planejar eventos, recepção de visitantes e atividades ministeriais.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-ban text-betel-terracotta mt-1"></i>
+                  <span><strong>Compromisso de Não Comercialização:</strong> O Ponto de Pregação Betel <strong>nunca vende, aluga ou cede</strong> dados pessoais de membros ou visitantes para fins comerciais ou publicitários.</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Section 5: Compartilhamento, Plataformas Externas e Segurança -->
+            <div id="priv-sec-5" class="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-28">
+              <article class="glass-light rounded-3xl p-7 sm:p-8">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">5</span>
+                  <h2 class="font-serif text-2xl font-bold text-betel-navy">Plataformas Externas &amp; Cookies</h2>
+                </div>
+                <p class="text-sm text-betel-navy/80 leading-relaxed">
+                  Esta Recepção Digital funciona como um portal de acesso para nossos canais oficiais no <strong>WhatsApp (Meta)</strong>, <strong>Instagram (@pontodepregacaobetel)</strong>, <strong>YouTube (Google)</strong> e <strong>Google Maps</strong>.
+                </p>
+                <p class="text-sm text-betel-navy/80 leading-relaxed mt-3">
+                  Ao clicar nos botões de redirecionamento ou interagir com o mapa incorporado, você estará sujeito também às políticas de privacidade e cookies dessas respectivas plataformas. Este site não utiliza cookies invasivos de rastreamento publicitário.
+                </p>
+              </article>
+
+              <article class="glass-light rounded-3xl p-7 sm:p-8">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-betel-navy text-betel-terracottaGlow font-serif font-bold flex items-center justify-center">6</span>
+                  <h2 class="font-serif text-2xl font-bold text-betel-navy">Segurança &amp; Retenção dos Dados</h2>
+                </div>
+                <p class="text-sm text-betel-navy/80 leading-relaxed">
+                  Adotamos medidas técnicas e administrativas de proteção, incluindo controle de acesso restrito aos aparelhos e canais oficiais da igreja e autenticação em duas etapas.
+                </p>
+                <p class="text-sm text-betel-navy/80 leading-relaxed mt-3">
+                  Os dados são mantidos apenas pelo tempo necessário para cumprir a finalidade pastoral ou de comunicação solicitada, podendo ser excluídos a qualquer momento mediante simples pedido do titular.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Action Box linking to LGPD Portal & WhatsApp -->
+        <div class="mt-12 rounded-3xl bg-betel-navy text-betel-cream p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-betel-terracottaGlow">Seus Direitos Garantidos</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Quer exercer seus direitos como titular de dados?</h3>
+            <p class="text-sm text-betel-cream/75 mt-1.5 max-w-xl">
+              Acesse nosso Portal LGPD para consultar as bases legais, conhecer seus direitos previstos no Art. 18 da Lei 13.709/2018 ou enviar uma solicitação direta.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button type="button" onclick="navigateToView('lgpd')"
+                    class="px-6 py-3.5 rounded-xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-sm transition-all">
+              Acessar Portal LGPD
+            </button>
+            <button type="button" onclick="navigateToView('inicio')"
+                    class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-betel-cream font-semibold text-sm transition-all">
+              Voltar ao Início
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED PAGE 2: PORTAL LGPD — LEI Nº 13.709/2018 (#lgpd)
+       Modernized Bento + Interactive Protocol Generator + Betel Identity
+  ====================================================================== -->
+  <section id="view-lgpd" class="hidden min-h-screen">
+    <!-- Hero Banner (Deep Navy Architectural Identity) -->
+    <div class="relative py-16 sm:py-24 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 left-[-8%] w-[480px] h-[480px] ambient-terracotta rounded-full blur-2xl"></div>
+      <svg viewBox="0 0 400 400" class="pointer-events-none hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[320px] h-[320px] opacity-15" aria-hidden="true">
+        <circle cx="175" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <circle cx="225" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
+        <path d="M90 280 L200 175 L310 280" fill="none" stroke="#C86446" stroke-width="2.5" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Top Breadcrumb & Cross-Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <button type="button" onclick="navigateToView('inicio')"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-xs font-semibold text-betel-cream hover:text-white">
+            <i class="fa-solid fa-arrow-left text-betel-terracotta"></i>
+            <span>Voltar para a Recepção Digital</span>
+          </button>
+
+          <button type="button" onclick="navigateToView('privacidade')"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-betel-taupe/35 text-xs font-semibold text-betel-cream hover:border-betel-terracotta transition-all">
+            <i class="fa-solid fa-shield-halved text-betel-terracottaGlow"></i>
+            <span>Ler Política de Privacidade</span>
+          </button>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-betel-navyLight border border-betel-terracotta/45 text-xs font-semibold uppercase tracking-widest text-betel-terracottaGlow mb-4">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Conformidade Legal • Lei nº 13.709/2018</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Portal <span class="italic text-betel-terracottaGlow">LGPD</span> &amp; Governança
+        </h1>
+        <p class="text-base sm:text-lg text-betel-cream/80 mt-4 max-w-3xl leading-relaxed font-light">
+          Como o <strong class="text-white font-semibold">Ponto de Pregação Betel — Casa de Deus</strong> aplica a Lei Geral de Proteção de Dados à realidade ministerial, pastoral e comunitária em Itaim Paulista.
+        </p>
+
+        <!-- Quick Jump Pills -->
+        <div class="mt-7 flex flex-wrap items-center gap-3 text-xs">
+          <a href="#lgpd-bases" class="px-4 py-2 rounded-full glass-dark text-betel-cream hover:text-betel-terracottaGlow font-medium">
+            01. Bases Legais na Igreja
+          </a>
+          <a href="#lgpd-direitos" class="px-4 py-2 rounded-full glass-dark text-betel-cream hover:text-betel-terracottaGlow font-medium">
+            02. Direitos do Titular (Art. 18)
+          </a>
+          <a href="#lgpd-requisicao" class="px-4 py-2 rounded-full bg-betel-terracotta text-white font-semibold shadow-glow-terracotta">
+            03. Enviar Solicitação ao Encarregado (DPO)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section A: Bases Legais Aplicadas à Organização da Igreja (Dark Navy) -->
+    <div id="lgpd-bases" class="py-16 sm:py-20 bg-betel-navyLight border-b border-betel-taupe/20 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.26em] text-betel-terracottaGlow">Enquadramento Jurídico e Pastoral</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">
+            Bases Legais da LGPD na <span class="italic text-betel-terracottaGlow">Organização da Igreja</span>
+          </h2>
+          <p class="text-sm sm:text-base text-betel-cream/75 mt-2">
+            Todo tratamento de dados realizado pela Betel possui respaldo expresso nos artigos 7º, 11º e 14º da Lei nº 13.709/2018:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Legal Basis 1 -->
+          <div class="glass-dark rounded-3xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-mono font-bold">Art. 7º, I e Art. 11º, I</span>
+              <i class="fa-solid fa-file-signature text-betel-taupeLight text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Consentimento Livre e Informado</h3>
+            <p class="text-sm text-betel-cream/80 mt-2 leading-relaxed">
+              Aplicado quando você envia voluntariamente um pedido de oração pelo WhatsApp, preenche uma ficha de visitante ou solicita participar de listas de transmissão de avisos dos cultos. Pode ser revogado a qualquer momento.
+            </p>
+          </div>
+
+          <!-- Legal Basis 2 -->
+          <div class="glass-dark rounded-3xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-mono font-bold">Art. 7º, IX</span>
+              <i class="fa-solid fa-church text-betel-taupeLight text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Legítimo Interesse Comunitário</h3>
+            <p class="text-sm text-betel-cream/80 mt-2 leading-relaxed">
+              Utilizado para apoiar atividades legítimas da igreja junto a seus membros e frequentadores habituais, como organização das escalas de louvor, recepção e comunicação de eventos especiais, sempre respeitando a expectativa do titular.
+            </p>
+          </div>
+
+          <!-- Legal Basis 3 -->
+          <div class="glass-dark rounded-3xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-mono font-bold">Art. 14º, § 1º</span>
+              <i class="fa-solid fa-children text-betel-taupeLight text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Proteção de Crianças e Adolescentes</h3>
+            <p class="text-sm text-betel-cream/80 mt-2 leading-relaxed">
+              Nos encontros do <strong>Culto das Crianças</strong> e atividades infantis, qualquer identificação de segurança ou contato de emergência é coletado exclusivamente no melhor interesse da criança e com autorização expressa dos pais ou responsáveis.
+            </p>
+          </div>
+
+          <!-- Legal Basis 4 -->
+          <div class="glass-dark rounded-3xl p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-mono font-bold">Art. 7º, II e VII</span>
+              <i class="fa-solid fa-heart-pulse text-betel-taupeLight text-lg"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Proteção da Vida e Obrigações Legais</h3>
+            <p class="text-sm text-betel-cream/80 mt-2 leading-relaxed">
+              Aplicado em situações emergenciais de assistência social, saúde ou cumprimento de obrigações fiscais, contábeis e regulatórias aplicáveis às organizações religiosas no Brasil.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: Direitos do Titular (Art. 18) + Formulário Interativo ao Encarregado (DPO) -->
+    <div class="py-16 sm:py-24 bg-betel-cream text-betel-navy architectural-grid-light">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        <!-- 8 Key Rights Grid (Art. 18 LGPD) -->
+        <div id="lgpd-direitos" class="scroll-mt-24">
+          <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.26em] text-betel-terracotta">Artigo 18 da Lei nº 13.709/2018</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-betel-navy mt-2">
+              Seus Direitos como <span class="italic text-betel-terracotta">Titular de Dados</span>
+            </h2>
+            <p class="text-sm sm:text-base text-betel-navy/80 mt-2">
+              A qualquer momento e de forma gratuita, você pode solicitar ao Ponto de Pregação Betel:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">01. Confirmação e Acesso</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Saber se tratamos seus dados</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Confirmar a existência de tratamento e receber cópia clara dos dados cadastrados.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">02. Correção</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Atualizar informações</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Solicitar a correção de dados incompletos, inexatos ou desatualizados (como novo telefone).</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">03. Eliminação ou Bloqueio</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Excluir dados desnecessários</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Pedir a anonimização, bloqueio ou exclusão de dados tratados com base no consentimento.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">04. Revogação</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Retirar consentimento</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Sair de listas de avisos ou revogar autorizações anteriores de forma simples e imediata.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">05. Compartilhamento</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Transparência de uso</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Saber com quais entidades ou ferramentas digitais houve eventual compartilhamento.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">06. Portabilidade</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Transferência de dados</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Solicitar a transferência de seus dados cadastrais mediante requisição expressa.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">07. Oposição</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Opor-se a tratamentos</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Opor-se a qualquer tratamento realizado em eventual desconformidade com a LGPD.</p>
+            </div>
+
+            <div class="glass-light rounded-2xl p-5">
+              <span class="text-xs font-mono font-bold text-betel-terracotta">08. Informação</span>
+              <h3 class="font-serif text-xl font-bold text-betel-navy mt-1">Não consentimento</h3>
+              <p class="text-xs text-betel-navy/75 mt-1.5 leading-relaxed">Ser informado sobre a possibilidade de não fornecer consentimento e suas consequências.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Data Subject Request (DPO / Encarregado) Box -->
+        <div id="lgpd-requisicao" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch scroll-mt-24">
+          <!-- Left: Governance & DPO Info -->
+          <div class="lg:col-span-5 rounded-3xl bg-betel-navy text-betel-cream p-7 sm:p-9 flex flex-col justify-between shadow-xl">
+            <div class="space-y-5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-betel-terracotta/20 text-betel-terracottaGlow text-xs font-bold uppercase tracking-wider">
+                Encarregado de Dados (DPO)
+              </span>
+              <h3 class="font-serif text-3xl font-bold text-white leading-tight">
+                Canal Oficial de Atendimento LGPD
+              </h3>
+              <p class="text-sm text-betel-cream/80 leading-relaxed">
+                O Ponto de Pregação Betel mantém um canal dedicado para receber solicitações, esclarecer dúvidas sobre privacidade e garantir o cumprimento da Lei nº 13.709/2018.
+              </p>
+
+              <div class="space-y-3 pt-2 text-sm">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-building-columns text-betel-terracottaGlow mt-1"></i>
+                  <div>
+                    <p class="font-semibold text-white">Controlador</p>
+                    <p class="text-xs text-betel-cream/75">Ponto de Pregação Betel — Casa de Deus</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-location-dot text-betel-terracottaGlow mt-1"></i>
+                  <div>
+                    <p class="font-semibold text-white">Endereço Institucional</p>
+                    <p class="text-xs text-betel-cream/75">Rua Monte Taó, 51 - Fundos, Jd. Camargo Novo, Itaim Paulista, São Paulo - SP</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 mt-1"></i>
+                  <div>
+                    <p class="font-semibold text-white">Canal Direto do Encarregado</p>
+                    <p class="text-xs text-betel-cream/75">WhatsApp: (11) 91514-3083 • @pontodepregacaobetel</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-betel-taupe/20">
+              <p class="font-serif italic text-base text-betel-terracottaGlow">
+                “Se tem Comunhão, tem Milagre — com ética, zelo e respeito a cada pessoa.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive LGPD Request Generator Form -->
+          <div class="lg:col-span-7 glass-light rounded-3xl p-7 sm:p-9 border border-betel-terracotta/40">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy">
+                Formulário de Requisição (LGPD)
+              </h3>
+              <span id="lgpd-protocol-badge" class="px-3 py-1 rounded-full bg-betel-navy text-betel-terracottaGlow font-mono text-xs font-semibold">
+                Protocolo Auto
+              </span>
+            </div>
+            <p class="text-sm text-betel-navy/75 mt-1">
+              Selecione o direito que deseja exercer e envie sua solicitação com protocolo gerado automaticamente para o atendimento oficial da Betel.
+            </p>
+
+            <div class="space-y-4 mt-6">
+              <div>
+                <label for="lgpd-request-type" class="block text-xs font-bold uppercase tracking-wider text-betel-navy/75 mb-1.5">Tipo de Solicitação (Art. 18 LGPD)</label>
+                <select id="lgpd-request-type"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-betel-taupe/40 text-sm text-betel-navy focus:outline-none focus:border-betel-terracotta">
+                  <option value="Confirmação e Acesso aos meus dados">01. Confirmação e Acesso aos meus dados pessoais</option>
+                  <option value="Correção ou Atualização cadastral">02. Correção ou Atualização de dados cadastrais</option>
+                  <option value="Exclusão / Eliminação de dados">03. Exclusão / Eliminação de dados pessoais</option>
+                  <option value="Revogação de Consentimento / Sair de avisos">04. Revogação de Consentimento (sair de listas de avisos)</option>
+                  <option value="Dúvida ao Encarregado de Dados (DPO)">05. Esclarecimento de dúvida com o Encarregado (DPO)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="lgpd-name" class="block text-xs font-bold uppercase tracking-wider text-betel-navy/75 mb-1.5">Nome Completo *</label>
+                  <input id="lgpd-name" type="text" placeholder="Seu nome completo"
+                         class="w-full px-4 py-3 rounded-xl bg-white border border-betel-taupe/40 text-sm text-betel-navy focus:outline-none focus:border-betel-terracotta" />
+                </div>
+                <div>
+                  <label for="lgpd-contact" class="block text-xs font-bold uppercase tracking-wider text-betel-navy/75 mb-1.5">Telefone / WhatsApp de Contato</label>
+                  <input id="lgpd-contact" type="text" placeholder="(11) 90000-0000"
+                         class="w-full px-4 py-3 rounded-xl bg-white border border-betel-taupe/40 text-sm text-betel-navy focus:outline-none focus:border-betel-terracotta" />
+                </div>
+              </div>
+
+              <div>
+                <label for="lgpd-details" class="block text-xs font-bold uppercase tracking-wider text-betel-navy/75 mb-1.5">Detalhes da Solicitação (opcional)</label>
+                <textarea id="lgpd-details" rows="3" placeholder="Descreva brevemente sua solicitação para agilizar nosso atendimento..."
+                          class="w-full px-4 py-3 rounded-xl bg-white border border-betel-taupe/40 text-sm text-betel-navy focus:outline-none focus:border-betel-terracotta resize-none"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="sendLgpdRequest()"
+                        class="flex-1 py-3.5 px-6 rounded-xl bg-betel-navy hover:bg-betel-navyLight text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                  <span>Enviar Requisição via WhatsApp</span>
+                </button>
+                <button type="button" onclick="copyLgpdProtocol()"
+                        class="py-3.5 px-5 rounded-xl bg-white hover:bg-betel-creamLight border border-betel-taupe/40 text-betel-navy font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                  <i class="fa-regular fa-copy text-betel-terracotta"></i>
+                  <span>Copiar Protocolo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER — CLASSIC & FUTURISTIC BRAND CLOSING (With Privacy & LGPD Links)
+  ====================================================================== -->
+  <footer class="bg-[#0B1422] border-t border-betel-taupe/20 pt-14 pb-10 text-betel-cream/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-betel-taupe/15">
+        
+        <!-- Footer Brand Lockup -->
+        <a href="#inicio" onclick="navigateToView('inicio')" class="flex items-center gap-4 group">
+          <svg viewBox="0 0 100 100" class="w-12 h-12 shrink-0" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#18273E" stroke="#8E8780" stroke-width="1.5" />
+            <path d="M24 54 L50 29 L76 54" fill="none" stroke="#FAF8F5" stroke-width="4.5" stroke-linecap="square" />
+            <circle cx="43" cy="54" r="11" fill="none" stroke="#A8A096" stroke-width="2.5" />
+            <circle cx="57" cy="54" r="11" fill="none" stroke="#FAF8F5" stroke-width="2.5" />
+            <path d="M50 45.2 A11 11 0 0 1 50 62.8 A11 11 0 0 1 50 45.2 Z" fill="#C86446" />
+            <line x1="36" y1="74" x2="64" y2="74" stroke="#C86446" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <p class="font-serif italic font-bold text-2xl text-white leading-none group-hover:text-betel-terracottaGlow transition-colors">Betel</p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-betel-taupeLight mt-1">Ponto de Pregação • Casa de Deus</p>
+            <p class="font-serif italic text-sm text-betel-terracottaGlow mt-1">Se tem Comunhão, tem Milagre</p>
+          </div>
+        </a>
+
+        <!-- Governance & Legal Links (Linked Pages) -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#inicio" onclick="navigateToView('inicio')"
+             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-betel-cream/85 hover:text-white hover:bg-white/5 transition-all">
+            Recepção Digital
+          </a>
+          <a href="#cultos" onclick="navigateToView('cultos')"
+             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-betel-cream/85 hover:text-white hover:bg-white/5 transition-all">
+            Cultos Anteriores
+          </a>
+          <a href="#privacidade" onclick="navigateToView('privacidade')"
+             class="px-4 py-2 rounded-xl glass-dark text-xs sm:text-sm font-semibold text-betel-cream hover:text-betel-terracottaGlow inline-flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-betel-terracotta"></i>
+            <span>Política de Privacidade</span>
+          </a>
+          <a href="#lgpd" onclick="navigateToView('lgpd')"
+             class="px-4 py-2 rounded-xl glass-dark text-xs sm:text-sm font-semibold text-betel-cream hover:text-betel-terracottaGlow inline-flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-betel-terracotta"></i>
+            <span>LGPD (Lei 13.709/2018)</span>
+          </a>
+        </div>
+
+        <!-- Footer Social & Reception Icons -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/5511915143083" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Betel"
+             class="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-betel-cream hover:text-emerald-400">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+          </a>
+          <a href="https://www.instagram.com/pontodepregacaobetel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Betel"
+             class="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-betel-cream hover:text-pink-400">
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+          <a href="https://www.youtube.com/@pontodepregacaocasadedeus" target="_blank" rel="noopener noreferrer" aria-label="YouTube Betel"
+             class="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-betel-cream hover:text-red-400">
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-betel-taupe">
+        <p>Betel Ponto de Pregação • Rua Monte Taó, 51 - Fundos, Jd. Camargo Novo, Itaim Paulista - SP</p>
+        <p>@pontodepregacaobetel • Toda quarta-feira às 19h30</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Privacy & LGPD Transparency Banner -->
+  <div id="privacy-banner" class="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-lg z-40 glass-dark border border-betel-taupe/35 rounded-2xl p-4 shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-betel-terracotta/20 border border-betel-terracotta/40 flex items-center justify-center text-betel-terracottaGlow shrink-0 mt-0.5">
+        <i class="fa-solid fa-shield-halved text-sm"></i>
+      </div>
+      <div class="flex-1 text-xs text-betel-cream/85 leading-relaxed">
+        <p>
+          Respeitamos sua privacidade e o sigilo pastoral. Saiba como cuidamos dos seus dados em nossa
+          <a href="#privacidade" onclick="navigateToView('privacidade')" class="underline text-betel-terracottaGlow hover:text-white font-semibold">Política de Privacidade</a>
+          e no
+          <a href="#lgpd" onclick="navigateToView('lgpd')" class="underline text-betel-terracottaGlow hover:text-white font-semibold">Portal LGPD</a>.
+        </p>
+        <div class="mt-2.5 flex items-center gap-2">
+          <button type="button" onclick="dismissPrivacyBanner()" class="px-3.5 py-1.5 rounded-lg bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-[11px] transition-colors">
+            Entendi
+          </button>
+          <a href="#lgpd" onclick="navigateToView('lgpd')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-betel-cream font-medium text-[11px] transition-colors">
+            Direitos LGPD
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE JAVASCRIPT (Routing, Spotlight Glow, Service Status, LGPD)
+  ====================================================================== -->
+  <script>
+    // =====================================================================
+    // CULTOS ANTERIORES — edite aqui
+    // ---------------------------------------------------------------------
+    // 1) Para listar cultos na página "Cultos Anteriores", adicione uma linha
+    //    por culto (o mais recente primeiro). Em "video" cole o link do YouTube.
+    //    Exemplo:
+    //    { titulo: 'Culto de Quarta', data: '02/12/2026', video: 'https://www.youtube.com/watch?v=XXXXXXXXXXX' },
+    const CULTOS_ANTERIORES = [
+    ];
+
+    // 2) Opcional: ID do canal (começa com "UC..."). Preenchido, a página mostra
+    //    sozinha um player com os envios mais recentes, sem precisar editar a lista.
+    //    Onde achar: YouTube Studio > Personalização > Informações básicas, ou
+    //    youtube.com/account_advanced ("ID do canal").
+    const YOUTUBE_CHANNEL_ID = '';
+    // =====================================================================
+
+    // Page View Router (#inicio, #cultos, #privacidade, #lgpd)
+    const STANDALONE_VIEWS = ['cultos', 'privacidade', 'lgpd'];
+
+    function navigateToView(viewName, sectionId) {
+      const views = {
+        inicio: document.getElementById('view-inicio'),
+        cultos: document.getElementById('view-cultos'),
+        privacidade: document.getElementById('view-privacidade'),
+        lgpd: document.getElementById('view-lgpd')
+      };
+
+      const targetView = views[viewName] ? viewName : 'inicio';
+
+      Object.keys(views).forEach(key => {
+        if (views[key]) {
+          if (key === targetView) {
+            views[key].classList.remove('hidden');
+          } else {
+            views[key].classList.add('hidden');
+          }
+        }
+      });
+
+      // Highlight active legal link in header
+      const navPriv = document.getElementById('nav-link-privacidade');
+      const navLgpd = document.getElementById('nav-link-lgpd');
+      const navCultos = document.getElementById('nav-link-cultos');
+      if (navCultos) {
+        navCultos.classList.toggle('text-betel-terracottaGlow', targetView === 'cultos');
+        navCultos.classList.toggle('bg-white/10', targetView === 'cultos');
+      }
+      if (navPriv) {
+        navPriv.classList.toggle('text-betel-terracottaGlow', targetView === 'privacidade');
+        navPriv.classList.toggle('bg-white/10', targetView === 'privacidade');
+      }
+      if (navLgpd) {
+        navLgpd.classList.toggle('text-betel-terracottaGlow', targetView === 'lgpd');
+        navLgpd.classList.toggle('bg-white/10', targetView === 'lgpd');
+      }
+
+      // Update URL hash safely
+      if (STANDALONE_VIEWS.includes(targetView)) {
+        if (window.location.hash !== '#' + targetView) {
+          history.replaceState(null, '', '#' + targetView);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        if (sectionId) {
+          const targetEl = document.getElementById(sectionId);
+          if (targetEl) {
+            setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth' }), 40);
+          }
+        } else {
+          if (STANDALONE_VIEWS.includes(window.location.hash.replace('#', ''))) {
+            history.replaceState(null, '', '#inicio');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    // Handle browser back/forward hash navigation
+    function syncViewFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (STANDALONE_VIEWS.includes(hash)) {
+        navigateToView(hash);
+      } else if (hash && document.getElementById(hash)) {
+        navigateToView('inicio', hash);
+      } else {
+        navigateToView('inicio');
+      }
+    }
+
+    window.addEventListener('hashchange', syncViewFromHash);
+
+    // Dismiss Privacy Notice Banner
+    function dismissPrivacyBanner() {
+      const banner = document.getElementById('privacy-banner');
+      if (banner) {
+        banner.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }
+      try {
+        localStorage.setItem('betel_privacy_notice_ack', '1');
+      } catch (e) {}
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Toast Notification Helper (Safe alternative to alert())
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3200);
+    }
+
+    // Copy helper using execCommand fallback for iframe compatibility
+    function copyTextToClipboard(text, successMessage) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMessage);
+      } catch (err) {
+        showToast(successMessage);
+      }
+    }
+
+    // Copy Church Address
+    function copyAddress() {
+      const addressText = 'Rua Monte Taó, 51 - Fundos, Jd. Camargo Novo, Itaim Paulista, São Paulo - SP';
+      copyTextToClipboard(addressText, 'Endereço copiado: Rua Monte Taó, 51 - Itaim Paulista');
+    }
+
+    // Dynamic Protocol Code for LGPD Requests
+    let currentLgpdProtocol = 'BETEL-' + Math.floor(100000 + Math.random() * 900000);
+
+    function refreshLgpdProtocolBadge() {
+      const badge = document.getElementById('lgpd-protocol-badge');
+      if (badge) {
+        badge.textContent = currentLgpdProtocol;
+      }
+    }
+
+    // Build LGPD Request Message
+    function buildLgpdMessageText() {
+      const reqType = document.getElementById('lgpd-request-type').value;
+      const fullName = document.getElementById('lgpd-name').value.trim() || 'Não informado';
+      const contact = document.getElementById('lgpd-contact').value.trim() || 'Este WhatsApp';
+      const details = document.getElementById('lgpd-details').value.trim();
+
+      let text = `*SOLICITAÇÃO LGPD (Lei nº 13.709/2018) — BETEL*\n`;
+      text += `• *Protocolo:* ${currentLgpdProtocol}\n`;
+      text += `• *Direito Solicitado:* ${reqType}\n`;
+      text += `• *Titular:* ${fullName}\n`;
+      text += `• *Contato:* ${contact}`;
+      if (details) {
+        text += `\n• *Detalhes:* ${details}`;
+      }
+      return text;
+    }
+
+    function sendLgpdRequest() {
+      const fullName = document.getElementById('lgpd-name').value.trim();
+      if (!fullName) {
+        showToast('Por favor, informe seu nome completo para registrar a solicitação LGPD.');
+        document.getElementById('lgpd-name').focus();
+        return;
+      }
+      const phone = '5511915143083';
+      const message = buildLgpdMessageText();
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyLgpdProtocol() {
+      const message = buildLgpdMessageText();
+      copyTextToClipboard(message, `Protocolo ${currentLgpdProtocol} copiado para a área de transferência!`);
+    }
+
+    // Interactive Prayer & Question Builder for WhatsApp
+    function sendPrayerToWhatsApp() {
+      const phone = '5511915143083';
+      const nameInput = document.getElementById('prayer-name').value.trim();
+      const topicInput = document.getElementById('prayer-topic').value;
+      const msgInput = document.getElementById('prayer-message').value.trim();
+
+      let fullMessage = `Olá, Ponto de Pregação Betel! 🙏\n`;
+      fullMessage += `*Assunto:* ${topicInput}\n`;
+      if (nameInput) {
+        fullMessage += `*Nome:* ${nameInput}\n`;
+      }
+      if (msgInput) {
+        fullMessage += `*Mensagem:* ${msgInput}`;
+      } else {
+        fullMessage += `Gostaria de pedir oração e acompanhamento.`;
+      }
+
+      const encodedUrl = `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
+      window.open(encodedUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Dynamic Service Status Indicator (Wednesdays at 19h30)
+    function updateServiceStatusPill() {
+      const textEl = document.getElementById('live-service-text');
+      if (!textEl) return;
+
+      const now = new Date();
+      const day = now.getDay(); // 3 = Wednesday
+      const hour = now.getHours();
+      const minute = now.getMinutes();
+
+      if (day === 3 && ((hour === 19 && minute >= 15) || hour === 20 || (hour === 21 && minute <= 30))) {
+        textEl.textContent = 'Hoje é dia de Culto • 19h30 (Ao Vivo)';
+      } else if (day === 3 && hour < 19) {
+        textEl.textContent = 'Hoje temos Culto • 19h30';
+      } else {
+        textEl.textContent = 'Próximo Culto: Quarta às 19h30';
+      }
+    }
+
+    // Momentos no Culto: duplica as 5 fotos para a faixa rolar em loop contínuo
+    function initMomentosMarquee() {
+      const track = document.getElementById('momentos-track');
+      if (!track) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      Array.from(track.children).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+      });
+
+      // No celular: segurar o dedo pausa, soltar continua
+      track.addEventListener('touchstart', () => track.classList.add('is-paused'), { passive: true });
+      ['touchend', 'touchcancel'].forEach(evt =>
+        track.addEventListener(evt, () => track.classList.remove('is-paused'), { passive: true }));
+    }
+
+    // Cultos Anteriores: extrai o ID de um link (ou ID) do YouTube
+    function getYouTubeId(value) {
+      const text = String(value || '').trim();
+      const match = text.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+      if (match) return match[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(text) ? text : null;
+    }
+
+    function renderCultosAnteriores() {
+      // Player automático com os envios mais recentes do canal
+      const playerWrap = document.getElementById('cultos-player-wrap');
+      const player = document.getElementById('cultos-player');
+      if (playerWrap && player && /^UC[A-Za-z0-9_-]{22}$/.test(YOUTUBE_CHANNEL_ID)) {
+        player.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + YOUTUBE_CHANNEL_ID.slice(2);
+        playerWrap.classList.remove('hidden');
+      }
+
+      // Cartões da lista CULTOS_ANTERIORES (o vídeo só carrega ao clicar)
+      const listWrap = document.getElementById('cultos-list-wrap');
+      const grid = document.getElementById('cultos-grid');
+      if (!listWrap || !grid) return;
+
+      CULTOS_ANTERIORES.forEach(culto => {
+        const id = getYouTubeId(culto.video);
+        if (!id) return;
+
+        const card = document.createElement('article');
+        card.className = 'glass-light rounded-3xl overflow-hidden';
+
+        const media = document.createElement('button');
+        media.type = 'button';
+        media.className = 'relative block w-full aspect-video bg-betel-navy group';
+        media.setAttribute('aria-label', 'Assistir: ' + (culto.titulo || 'Culto'));
+
+        const thumb = document.createElement('img');
+        thumb.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.className = 'absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity';
+
+        const play = document.createElement('span');
+        play.className = 'absolute inset-0 m-auto w-14 h-14 rounded-full bg-betel-terracotta text-white flex items-center justify-center shadow-glow-terracotta';
+        play.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+
+        media.append(thumb, play);
+        media.addEventListener('click', () => {
+          const frame = document.createElement('iframe');
+          frame.className = 'block w-full aspect-video';
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          frame.title = culto.titulo || 'Culto Betel';
+          frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+          frame.allowFullscreen = true;
+          media.replaceWith(frame);
+        });
+
+        const body = document.createElement('div');
+        body.className = 'p-6';
+        if (culto.data) {
+          const date = document.createElement('p');
+          date.className = 'font-mono text-xs font-semibold text-betel-terracotta';
+          date.textContent = culto.data;
+          body.appendChild(date);
+        }
+        const title = document.createElement('h3');
+        title.className = 'font-serif text-xl font-bold text-betel-navy mt-1';
+        title.textContent = culto.titulo || 'Culto Betel';
+        body.appendChild(title);
+
+        card.append(media, body);
+        grid.appendChild(card);
+      });
+
+      if (grid.children.length) listWrap.classList.remove('hidden');
+    }
+
+    // Subtle Scroll Reveal Animation, Mouse Spotlight & Initial Route Sync
+    document.addEventListener('DOMContentLoaded', () => {
+      initMomentosMarquee();
+      renderCultosAnteriores();
+      syncViewFromHash();
+      refreshLgpdProtocolBadge();
+      updateServiceStatusPill();
+
+      // Interactive Mouse Spotlight on Dark Glassmorphic Cards
+      document.querySelectorAll('.glass-dark').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      try {
+        if (localStorage.getItem('betel_privacy_notice_ack') === '1') {
+          const banner = document.getElementById('privacy-banner');
+          if (banner) banner.classList.add('hidden');
+        }
+      } catch (e) {}
+
+      const revealElements = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
