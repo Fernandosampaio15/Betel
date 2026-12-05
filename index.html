@@ -1313,7 +1313,14 @@
                   Esta Recepção Digital funciona como um portal de acesso para nossos canais oficiais no <strong>WhatsApp (Meta)</strong>, <strong>Instagram (@pontodepregacaobetel)</strong>, <strong>YouTube (Google)</strong> e <strong>Google Maps</strong>.
                 </p>
                 <p class="text-sm text-betel-navy/80 leading-relaxed mt-3">
-                  Ao clicar nos botões de redirecionamento ou interagir com o mapa incorporado, você estará sujeito também às políticas de privacidade e cookies dessas respectivas plataformas. Este site não utiliza cookies invasivos de rastreamento publicitário.
+                  Ao clicar nos botões de redirecionamento ou interagir com o mapa incorporado, você estará sujeito também às políticas de privacidade e cookies dessas respectivas plataformas.
+                </p>
+                <p class="text-sm text-betel-navy/80 leading-relaxed mt-3">
+                  <strong>Medição de anúncios (Pixel da Meta):</strong> para saber se os nossos convites no Instagram e no Facebook estão chegando às pessoas, este site pode usar o Pixel da Meta, que registra a visita e cliques em botões como WhatsApp e “Como chegar” e pode gravar cookies no seu navegador. Ele <strong>só é ativado se você clicar em “Aceitar”</strong> no aviso de privacidade. Nenhum pedido de oração, nome ou mensagem digitada é enviado ao Pixel.
+                </p>
+                <p class="text-sm text-betel-navy/80 leading-relaxed mt-3">
+                  Você pode mudar de ideia quando quiser:
+                  <button type="button" onclick="reopenPrivacyChoice()" class="underline font-semibold text-betel-terracotta hover:text-betel-navy">rever minha escolha sobre cookies de medição</button>.
                 </p>
               </article>
 
@@ -1757,18 +1764,18 @@
       </div>
       <div class="flex-1 text-xs text-betel-cream/85 leading-relaxed">
         <p>
-          Respeitamos sua privacidade e o sigilo pastoral. Saiba como cuidamos dos seus dados em nossa
+          Respeitamos sua privacidade e o sigilo pastoral. Podemos usar cookies de medição (Pixel da Meta) para saber se nossos convites estão chegando às pessoas? Detalhes na
           <a href="#privacidade" onclick="navigateToView('privacidade')" class="underline text-betel-terracottaGlow hover:text-white font-semibold">Política de Privacidade</a>
           e no
           <a href="#lgpd" onclick="navigateToView('lgpd')" class="underline text-betel-terracottaGlow hover:text-white font-semibold">Portal LGPD</a>.
         </p>
         <div class="mt-2.5 flex items-center gap-2">
-          <button type="button" onclick="dismissPrivacyBanner()" class="px-3.5 py-1.5 rounded-lg bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-[11px] transition-colors">
-            Entendi
+          <button type="button" onclick="answerPrivacyBanner(true)" class="px-3.5 py-1.5 rounded-lg bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-[11px] transition-colors">
+            Aceitar
           </button>
-          <a href="#lgpd" onclick="navigateToView('lgpd')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-betel-cream font-medium text-[11px] transition-colors">
-            Direitos LGPD
-          </a>
+          <button type="button" onclick="answerPrivacyBanner(false)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-betel-cream font-medium text-[11px] transition-colors">
+            Recusar
+          </button>
         </div>
       </div>
     </div>
@@ -1823,7 +1830,10 @@
         navFotos.classList.toggle('text-betel-terracottaGlow', targetView === 'fotos');
         navFotos.classList.toggle('bg-white/10', targetView === 'fotos');
       }
-      if (targetView === 'fotos') loadSelectedAlbum();
+      if (targetView === 'fotos') {
+        loadSelectedAlbum();
+        trackPixel('ViewContent', { content_name: 'Fotos dos Cultos' });
+      }
       if (navPriv) {
         navPriv.classList.toggle('text-betel-terracottaGlow', targetView === 'privacidade');
         navPriv.classList.toggle('bg-white/10', targetView === 'privacidade');
@@ -1869,17 +1879,76 @@
 
     window.addEventListener('hashchange', syncViewFromHash);
 
-    // Dismiss Privacy Notice Banner
-    function dismissPrivacyBanner() {
+    // =====================================================================
+    // PIXEL DA META (medição dos anúncios)
+    // Só é carregado depois que o visitante clica em "Aceitar" no aviso de
+    // privacidade. A escolha fica guardada no navegador dele.
+    // =====================================================================
+    const META_PIXEL_ID = '2715883818869634';
+    const PIXEL_CONSENT_KEY = 'betel_pixel_consent'; // 'granted' | 'denied'
+
+    function getPixelConsent() {
+      try { return localStorage.getItem(PIXEL_CONSENT_KEY); } catch (e) { return null; }
+    }
+
+    function loadMetaPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+
+    // Registra um evento no Pixel (não faz nada se o visitante não aceitou)
+    function trackPixel(eventName, params) {
+      if (typeof window.fbq === 'function') window.fbq('track', eventName, params || {});
+    }
+
+    // Eventos dos botões que importam para os anúncios (nenhum texto digitado é enviado)
+    document.addEventListener('click', event => {
+      const link = event.target.closest && event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href.includes('wa.me/')) trackPixel('Contact', { content_name: 'WhatsApp' });
+      else if (href.includes('google.com/maps') || href === '#como-chegar') trackPixel('FindLocation');
+    });
+
+    function hidePrivacyBanner() {
       const banner = document.getElementById('privacy-banner');
       if (banner) {
         banner.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
         setTimeout(() => banner.classList.add('hidden'), 300);
       }
-      try {
-        localStorage.setItem('betel_privacy_notice_ack', '1');
-      } catch (e) {}
     }
+
+    // Resposta ao aviso de privacidade: Aceitar (true) ou Recusar (false)
+    function answerPrivacyBanner(accepted) {
+      try {
+        localStorage.setItem(PIXEL_CONSENT_KEY, accepted ? 'granted' : 'denied');
+      } catch (e) {}
+      if (accepted) {
+        loadMetaPixel();
+      } else if (window.fbq) {
+        window.fbq('consent', 'revoke'); // já estava ativo nesta visita: para de enviar
+      }
+      hidePrivacyBanner();
+    }
+
+    // Link "rever minha escolha" na Política de Privacidade
+    function reopenPrivacyChoice() {
+      const banner = document.getElementById('privacy-banner');
+      if (!banner) return;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => banner.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none'));
+    }
+
+    if (getPixelConsent() === 'granted') loadMetaPixel();
 
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -2000,6 +2069,7 @@
         fullMessage += `Gostaria de pedir oração e acompanhamento.`;
       }
 
+      trackPixel('Contact', { content_name: 'Pedido de oração' });
       const encodedUrl = `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
       window.open(encodedUrl, '_blank', 'noopener,noreferrer');
     }
@@ -2336,7 +2406,8 @@
       });
 
       try {
-        if (localStorage.getItem('betel_privacy_notice_ack') === '1') {
+        // O aviso some para quem já respondeu Aceitar ou Recusar
+        if (localStorage.getItem(PIXEL_CONSENT_KEY)) {
           const banner = document.getElementById('privacy-banner');
           if (banner) banner.classList.add('hidden');
         }
