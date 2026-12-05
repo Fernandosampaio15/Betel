@@ -298,7 +298,7 @@
       <nav class="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-betel-cream/85 whitespace-nowrap">
         <a href="#recepcao" onclick="navigateToView('inicio', 'recepcao')" class="hover:text-betel-terracotta transition-colors">Recepção</a>
         <a href="#quem-somos" onclick="navigateToView('inicio', 'quem-somos')" class="hover:text-betel-terracotta transition-colors">Quem Somos</a>
-        <a href="#cultos" onclick="navigateToView('cultos')" id="nav-link-cultos" class="px-2.5 py-1 rounded-lg hover:text-betel-terracotta transition-colors">Cultos Anteriores</a>
+        <a href="#fotos" onclick="navigateToView('fotos')" id="nav-link-fotos" class="px-2.5 py-1 rounded-lg hover:text-betel-terracotta transition-colors">Fotos dos Cultos</a>
         <a href="#canais" onclick="navigateToView('inicio', 'canais')" class="hover:text-betel-terracotta transition-colors">Canais &amp; Oração</a>
         <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')" class="hover:text-betel-terracotta transition-colors">Como Chegar</a>
         <span class="hidden xl:block h-4 w-[1px] bg-betel-taupe/30"></span>
@@ -326,7 +326,7 @@
       <a href="#inicio" onclick="navigateToView('inicio')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Início &amp; Recepção Digital</a>
       <a href="#quem-somos" onclick="navigateToView('inicio', 'quem-somos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Quem Somos</a>
       <a href="#momentos" onclick="navigateToView('inicio', 'momentos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Momentos no Culto</a>
-      <a href="#cultos" onclick="navigateToView('cultos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Cultos Anteriores</a>
+      <a href="#fotos" onclick="navigateToView('fotos')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Fotos dos Cultos</a>
       <a href="#fases" onclick="navigateToView('inicio', 'fases')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Um Lugar Para Cada Fase</a>
       <a href="#canais" onclick="navigateToView('inicio', 'canais')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">YouTube, Redes &amp; Oração</a>
       <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')" class="block py-2 text-base font-medium text-betel-cream hover:text-betel-terracotta">Horários &amp; Como Chegar</a>
@@ -664,7 +664,7 @@
   </section>
 
   <!-- =====================================================================
-       3.1 MOMENTOS NO CULTO (fotos rolando na horizontal + Cultos Anteriores)
+       3.1 MOMENTOS NO CULTO (fotos rolando na horizontal + botão "Ver mais fotos")
        Para trocar as fotos: substitua os arquivos em /fotos (culto-1.jpg ... culto-8.jpg)
   ====================================================================== -->
   <section id="momentos" class="relative py-20 sm:py-24 bg-betel-navy architectural-grid overflow-hidden border-t border-betel-taupe/20">
@@ -681,7 +681,7 @@
             Um pouco do que vivemos <span class="italic text-betel-terracottaGlow">juntos</span>
           </h2>
           <p class="text-sm sm:text-base text-betel-cream/75 mt-3 leading-relaxed">
-            Louvor, Palavra e comunhão a cada quarta-feira. Veja alguns registros dos nossos encontros e reviva as ministrações.
+            Louvor, Palavra e comunhão a cada quarta-feira. Veja alguns registros dos nossos encontros.
           </p>
         </div>
 
@@ -726,10 +726,10 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 reveal-up">
-        <a href="#cultos" onclick="navigateToView('cultos')"
+        <a href="#fotos" onclick="navigateToView('fotos')"
            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-semibold text-sm sm:text-base shadow-glow-terracotta transition-all">
-          <i class="fa-solid fa-circle-play text-lg"></i>
-          <span>Assistir cultos anteriores</span>
+          <i class="fa-solid fa-images text-lg"></i>
+          <span>Ver mais fotos</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
         <a href="https://www.instagram.com/pontodepregacaobetel/" target="_blank" rel="noopener noreferrer"
@@ -1053,107 +1053,69 @@
   </main>
 
   <!-- =====================================================================
-       DEDICATED PAGE 0: CULTOS ANTERIORES (#cultos)
-       Para adicionar um culto: edite a lista CULTOS_ANTERIORES no <script> do fim da página.
+       DEDICATED PAGE 0: FOTOS DOS CULTOS (#fotos)
+       Cada álbum é uma pasta do Google Drive. Para adicionar um culto, edite a
+       lista ALBUNS_DE_FOTOS no <script> do fim da página.
   ====================================================================== -->
-  <section id="view-cultos" class="hidden min-h-screen">
-    <div class="relative py-16 sm:py-24 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
+  <section id="view-fotos" class="hidden min-h-screen">
+    <div class="relative py-14 sm:py-20 bg-betel-navy architectural-grid border-b border-betel-taupe/20 overflow-hidden">
       <div class="pointer-events-none absolute -top-20 right-[-8%] w-[480px] h-[480px] ambient-terracotta rounded-full blur-2xl"></div>
-      <svg viewBox="0 0 400 400" class="pointer-events-none hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-[320px] h-[320px] opacity-15" aria-hidden="true">
-        <circle cx="175" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
-        <circle cx="225" cy="200" r="95" fill="none" stroke="#8E8780" stroke-width="1.5" />
-        <path d="M90 280 L200 175 L310 280" fill="none" stroke="#C86446" stroke-width="2.5" />
-      </svg>
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-          <button type="button" onclick="navigateToView('inicio')"
+        <div class="mb-8">
+          <button type="button" onclick="navigateToView('inicio', 'momentos')"
                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-xs font-semibold text-betel-cream hover:text-white">
             <i class="fa-solid fa-arrow-left text-betel-terracotta"></i>
-            <span>Voltar para a Recepção Digital</span>
+            <span>Voltar para o início</span>
           </button>
-
-          <a href="https://www.youtube.com/@pontodepregacaocasadedeus?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/15 border border-red-400/40 text-xs font-semibold text-red-300 hover:bg-red-600 hover:text-white transition-all">
-            <i class="fa-brands fa-youtube"></i>
-            <span>Inscrever-se no canal</span>
-          </a>
         </div>
 
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-betel-navyLight border border-betel-taupe/30 text-xs font-semibold uppercase tracking-widest text-betel-terracottaGlow mb-4">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-          <span>Reviva as ministrações</span>
+        <div class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.26em] text-betel-terracottaGlow">
+          <span class="w-8 h-[2px] bg-betel-terracotta"></span>
+          <span>Momentos no Culto</span>
         </div>
-
-        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-          Cultos <span class="italic text-betel-terracottaGlow">Anteriores</span>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mt-3">
+          Fotos dos <span class="italic text-betel-terracottaGlow">Cultos</span>
         </h1>
         <p class="text-base sm:text-lg text-betel-cream/80 mt-4 max-w-3xl leading-relaxed font-light">
-          Perdeu um encontro ou quer ouvir de novo? Assista às pregações, aos momentos de louvor e às transmissões do <strong class="text-white font-semibold">Ponto de Pregação Betel — Casa de Deus</strong>.
+          Escolha um culto para ver todas as fotos daquele encontro.
         </p>
       </div>
     </div>
 
-    <div class="py-16 sm:py-20 bg-betel-cream text-betel-navy architectural-grid-light">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+    <div class="py-12 sm:py-16 bg-betel-cream text-betel-navy architectural-grid-light">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Player com os envios mais recentes do canal (aparece quando YOUTUBE_CHANNEL_ID é preenchido) -->
-        <div id="cultos-player-wrap" class="hidden">
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Mais recentes no canal</h2>
-          <div class="rounded-3xl overflow-hidden bg-betel-navy border border-betel-navy/10 shadow-glow-navy aspect-video">
-            <iframe id="cultos-player" class="w-full h-full" title="Cultos mais recentes da Betel no YouTube" loading="lazy"
-                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-        </div>
+        <!-- Álbuns (gerados a partir de ALBUNS_DE_FOTOS) -->
+        <div id="albuns-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" role="tablist" aria-label="Álbuns de fotos por culto"></div>
 
-        <!-- Lista de cultos (gerada a partir de CULTOS_ANTERIORES) -->
-        <div id="cultos-list-wrap" class="hidden">
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Escolha um culto</h2>
-          <div id="cultos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-        </div>
-
-        <!-- Atalhos para o canal -->
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy mb-5">Tudo no nosso canal</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/streams" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
-              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
-                <i class="fa-solid fa-tower-broadcast text-xl"></i>
-              </div>
-              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Cultos transmitidos</h3>
-              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Todas as transmissões ao vivo que ficaram gravadas, da mais recente à mais antiga.</p>
-              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver transmissões <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
-            </a>
-            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/videos" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
-              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
-                <i class="fa-solid fa-book-open text-xl"></i>
-              </div>
-              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Mensagens &amp; Louvor</h3>
-              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Pregações da Palavra, momentos de adoração e palavras edificantes em vídeo.</p>
-              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver vídeos <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
-            </a>
-            <a href="https://www.youtube.com/@pontodepregacaocasadedeus/playlists" target="_blank" rel="noopener noreferrer" class="glass-light rounded-3xl p-8 block group">
-              <div class="w-12 h-12 rounded-2xl bg-betel-navy text-betel-terracottaGlow flex items-center justify-center mb-6">
-                <i class="fa-solid fa-layer-group text-xl"></i>
-              </div>
-              <h3 class="font-serif text-2xl font-bold text-betel-navy mb-3">Playlists</h3>
-              <p class="text-sm sm:text-base text-betel-navy/75 leading-relaxed">Conteúdos organizados por tema e por série, para acompanhar na ordem.</p>
-              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-betel-terracotta group-hover:gap-3 transition-all">Ver playlists <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></span>
+        <!-- Fotos do álbum escolhido (pasta do Google Drive) -->
+        <div id="album-viewer" class="mt-10 sm:mt-12 scroll-mt-28">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+            <div>
+              <p id="album-data" class="font-mono text-xs font-semibold text-betel-terracotta"></p>
+              <h2 id="album-titulo" class="font-serif text-2xl sm:text-3xl font-bold text-betel-navy"></h2>
+            </div>
+            <a id="album-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-betel-navy hover:bg-betel-navyLight text-betel-cream font-semibold text-sm transition-colors">
+              <i class="fa-brands fa-google-drive"></i>
+              <span>Abrir álbum em tela cheia</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
           </div>
-        </div>
+          <p id="album-status" class="text-sm text-betel-navy/60 py-10 text-center">Carregando fotos…</p>
 
-        <!-- Convite presencial -->
-        <div class="rounded-3xl bg-betel-navy text-betel-cream p-8 sm:p-10 border border-betel-taupe/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-betel-terracottaGlow">Melhor ainda ao vivo</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Toda quarta-feira, às 19h30</h3>
-            <p class="text-sm text-betel-cream/75 mt-2">Rua Monte Taó, 51 - Fundos — Jd. Camargo Novo, Itaim Paulista. Venha como você está.</p>
+          <!-- Galeria (montada a partir da pasta do Drive) -->
+          <div id="album-photos" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+          <!-- Reserva: se a lista de fotos não puder ser lida, mostra a pasta do Drive incorporada -->
+          <div id="album-frame-wrap" class="hidden rounded-3xl overflow-hidden bg-white border border-betel-navy/10 shadow-glass-light">
+            <iframe id="album-frame" class="block w-full h-[70vh] min-h-[460px]" title="Fotos do culto"></iframe>
           </div>
-          <a href="#como-chegar" onclick="navigateToView('inicio', 'como-chegar')"
-             class="shrink-0 py-3.5 px-6 rounded-xl bg-betel-cream text-betel-navy hover:bg-white font-semibold text-sm text-center transition-colors">
-            Como chegar
-          </a>
+
+          <p class="text-xs text-betel-navy/60 mt-4">
+            Toque em uma foto para ampliar. As fotos ficam guardadas no Google Drive da igreja.
+          </p>
         </div>
 
       </div>
@@ -1728,9 +1690,9 @@
              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-betel-cream/85 hover:text-white hover:bg-white/5 transition-all">
             Recepção Digital
           </a>
-          <a href="#cultos" onclick="navigateToView('cultos')"
+          <a href="#fotos" onclick="navigateToView('fotos')"
              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-betel-cream/85 hover:text-white hover:bg-white/5 transition-all">
-            Cultos Anteriores
+            Fotos dos Cultos
           </a>
           <a href="#privacidade" onclick="navigateToView('privacidade')"
              class="px-4 py-2 rounded-xl glass-dark text-xs sm:text-sm font-semibold text-betel-cream hover:text-betel-terracottaGlow inline-flex items-center gap-2">
@@ -1768,6 +1730,24 @@
     </div>
   </footer>
 
+  <!-- Visualizador de foto ampliada (Fotos dos Cultos) -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-[#0B1422]/95 backdrop-blur-sm flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <img id="lightbox-img" src="" alt="" class="max-w-[94vw] max-h-[84vh] rounded-2xl shadow-2xl object-contain" />
+    <button type="button" id="lightbox-close" aria-label="Fechar"
+            class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl flex items-center justify-center">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" id="lightbox-prev" aria-label="Foto anterior"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button type="button" id="lightbox-next" aria-label="Próxima foto"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <p id="lightbox-count" class="absolute bottom-4 left-0 right-0 text-center font-mono text-xs text-betel-cream/80"></p>
+  </div>
+
   <!-- Subtle Privacy & LGPD Transparency Banner -->
   <div id="privacy-banner" class="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-lg z-40 glass-dark border border-betel-taupe/35 rounded-2xl p-4 shadow-2xl transition-all duration-300">
     <div class="flex items-start gap-3">
@@ -1798,29 +1778,25 @@
   ====================================================================== -->
   <script>
     // =====================================================================
-    // CULTOS ANTERIORES — edite aqui
+    // FOTOS DOS CULTOS — edite aqui
     // ---------------------------------------------------------------------
-    // 1) Para listar cultos na página "Cultos Anteriores", adicione uma linha
-    //    por culto (o mais recente primeiro). Em "video" cole o link do YouTube.
-    //    Exemplo:
-    //    { titulo: 'Culto de Quarta', data: '02/12/2026', video: 'https://www.youtube.com/watch?v=XXXXXXXXXXX' },
-    const CULTOS_ANTERIORES = [
+    // Cada linha é um álbum = uma pasta do Google Drive com as fotos do culto.
+    // A pasta precisa estar compartilhada como "Qualquer pessoa com o link".
+    // O álbum mais recente vem primeiro. "capa" é a foto do cartão (pasta /fotos).
+    //   { titulo: 'Culto de Quarta', data: '09/12/2026', pasta: 'LINK DA PASTA NO DRIVE', capa: '/fotos/capa-xxxx.jpg' },
+    const ALBUNS_DE_FOTOS = [
+      { titulo: 'Oração e Palavra', data: '', pasta: 'https://drive.google.com/drive/folders/1dnOLiCRBgfTo2SIx9b7J5cGz7U01nTMb', capa: '/fotos/capa-album-2.jpg' },
+      { titulo: 'Louvor e adoração', data: '', pasta: 'https://drive.google.com/drive/folders/16-UsAGALUD6bzUiENQeV1HqVZnQGuH84', capa: '/fotos/capa-album-1.jpg' },
     ];
-
-    // 2) Opcional: ID do canal (começa com "UC..."). Preenchido, a página mostra
-    //    sozinha um player com os envios mais recentes, sem precisar editar a lista.
-    //    Onde achar: YouTube Studio > Personalização > Informações básicas, ou
-    //    youtube.com/account_advanced ("ID do canal").
-    const YOUTUBE_CHANNEL_ID = '';
     // =====================================================================
 
-    // Page View Router (#inicio, #cultos, #privacidade, #lgpd)
-    const STANDALONE_VIEWS = ['cultos', 'privacidade', 'lgpd'];
+    // Page View Router (#inicio, #fotos, #privacidade, #lgpd)
+    const STANDALONE_VIEWS = ['fotos', 'privacidade', 'lgpd'];
 
     function navigateToView(viewName, sectionId) {
       const views = {
         inicio: document.getElementById('view-inicio'),
-        cultos: document.getElementById('view-cultos'),
+        fotos: document.getElementById('view-fotos'),
         privacidade: document.getElementById('view-privacidade'),
         lgpd: document.getElementById('view-lgpd')
       };
@@ -1840,11 +1816,12 @@
       // Highlight active legal link in header
       const navPriv = document.getElementById('nav-link-privacidade');
       const navLgpd = document.getElementById('nav-link-lgpd');
-      const navCultos = document.getElementById('nav-link-cultos');
-      if (navCultos) {
-        navCultos.classList.toggle('text-betel-terracottaGlow', targetView === 'cultos');
-        navCultos.classList.toggle('bg-white/10', targetView === 'cultos');
+      const navFotos = document.getElementById('nav-link-fotos');
+      if (navFotos) {
+        navFotos.classList.toggle('text-betel-terracottaGlow', targetView === 'fotos');
+        navFotos.classList.toggle('bg-white/10', targetView === 'fotos');
       }
+      if (targetView === 'fotos') loadSelectedAlbum();
       if (navPriv) {
         navPriv.classList.toggle('text-betel-terracottaGlow', targetView === 'privacidade');
         navPriv.classList.toggle('bg-white/10', targetView === 'privacidade');
@@ -1877,7 +1854,8 @@
 
     // Handle browser back/forward hash navigation
     function syncViewFromHash() {
-      const hash = window.location.hash.replace('#', '');
+      let hash = window.location.hash.replace('#', '');
+      if (hash === 'cultos') hash = 'fotos'; // link antigo
       if (STANDALONE_VIEWS.includes(hash)) {
         navigateToView(hash);
       } else if (hash && document.getElementById(hash)) {
@@ -2061,85 +2039,211 @@
         track.addEventListener(evt, () => track.classList.remove('is-paused'), { passive: true }));
     }
 
-    // Cultos Anteriores: extrai o ID de um link (ou ID) do YouTube
-    function getYouTubeId(value) {
+    // Fotos dos Cultos: álbuns a partir das pastas do Google Drive
+    function getDriveFolderId(value) {
       const text = String(value || '').trim();
-      const match = text.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+      const match = text.match(/folders\/([A-Za-z0-9_-]{10,})/) || text.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
       if (match) return match[1];
-      return /^[A-Za-z0-9_-]{11}$/.test(text) ? text : null;
+      return /^[A-Za-z0-9_-]{10,}$/.test(text) ? text : null;
     }
 
-    function renderCultosAnteriores() {
-      // Player automático com os envios mais recentes do canal
-      const playerWrap = document.getElementById('cultos-player-wrap');
-      const player = document.getElementById('cultos-player');
-      if (playerWrap && player && /^UC[A-Za-z0-9_-]{22}$/.test(YOUTUBE_CHANNEL_ID)) {
-        player.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + YOUTUBE_CHANNEL_ID.slice(2);
-        playerWrap.classList.remove('hidden');
-      }
+    let selectedAlbumIndex = 0;
 
-      // Cartões da lista CULTOS_ANTERIORES (o vídeo só carrega ao clicar)
-      const listWrap = document.getElementById('cultos-list-wrap');
-      const grid = document.getElementById('cultos-grid');
-      if (!listWrap || !grid) return;
+    // O Drive só é consultado quando a página de fotos é aberta
+    let loadedAlbumId = null;
+    let albumPhotos = [];
+    let lightboxIndex = 0;
 
-      CULTOS_ANTERIORES.forEach(culto => {
-        const id = getYouTubeId(culto.video);
-        if (!id) return;
+    function drivePhotoUrl(photo, size) {
+      return photo.thumb ? photo.thumb + '=s' + size : 'https://drive.google.com/thumbnail?id=' + photo.id + '&sz=w' + size;
+    }
 
-        const card = document.createElement('article');
-        card.className = 'glass-light rounded-3xl overflow-hidden';
+    function setPhotoSrc(img, photo, size) {
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = 'https://drive.google.com/thumbnail?id=' + photo.id + '&sz=w' + size;
+      };
+      img.src = drivePhotoUrl(photo, size);
+    }
 
-        const media = document.createElement('button');
-        media.type = 'button';
-        media.className = 'relative block w-full aspect-video bg-betel-navy group';
-        media.setAttribute('aria-label', 'Assistir: ' + (culto.titulo || 'Culto'));
+    function showAlbumFallback(id) {
+      const frame = document.getElementById('album-frame');
+      frame.src = 'https://drive.google.com/embeddedfolderview?id=' + id + '#grid';
+      document.getElementById('album-status').classList.add('hidden');
+      document.getElementById('album-photos').classList.add('hidden');
+      document.getElementById('album-frame-wrap').classList.remove('hidden');
+    }
 
-        const thumb = document.createElement('img');
-        thumb.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-        thumb.alt = '';
-        thumb.loading = 'lazy';
-        thumb.className = 'absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity';
+    function renderAlbumPhotos(photos, albumTitle) {
+      const grid = document.getElementById('album-photos');
+      grid.replaceChildren();
+      photos.forEach((photo, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group relative aspect-square rounded-2xl overflow-hidden bg-betel-navy/10';
+        btn.setAttribute('aria-label', 'Ampliar foto ' + (index + 1) + ' de ' + photos.length);
+        const img = document.createElement('img');
+        img.alt = albumTitle + ' — foto ' + (index + 1);
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+        setPhotoSrc(img, photo, 600);
+        btn.appendChild(img);
+        btn.addEventListener('click', () => openLightbox(index));
+        grid.appendChild(btn);
+      });
+      document.getElementById('album-status').classList.add('hidden');
+      document.getElementById('album-frame-wrap').classList.add('hidden');
+      grid.classList.remove('hidden');
+    }
 
-        const play = document.createElement('span');
-        play.className = 'absolute inset-0 m-auto w-14 h-14 rounded-full bg-betel-terracotta text-white flex items-center justify-center shadow-glow-terracotta';
-        play.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+    function loadSelectedAlbum() {
+      const album = ALBUNS_DE_FOTOS[selectedAlbumIndex];
+      const id = album && getDriveFolderId(album.pasta);
+      if (!id) return;
 
-        media.append(thumb, play);
-        media.addEventListener('click', () => {
-          const frame = document.createElement('iframe');
-          frame.className = 'block w-full aspect-video';
-          frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-          frame.title = culto.titulo || 'Culto Betel';
-          frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
-          frame.allowFullscreen = true;
-          media.replaceWith(frame);
-        });
+      document.getElementById('album-titulo').textContent = album.titulo;
+      document.getElementById('album-data').textContent = album.data || '';
+      document.getElementById('album-link').href = 'https://drive.google.com/drive/folders/' + id;
 
-        const body = document.createElement('div');
-        body.className = 'p-6';
-        if (culto.data) {
-          const date = document.createElement('p');
-          date.className = 'font-mono text-xs font-semibold text-betel-terracotta';
-          date.textContent = culto.data;
-          body.appendChild(date);
-        }
-        const title = document.createElement('h3');
-        title.className = 'font-serif text-xl font-bold text-betel-navy mt-1';
-        title.textContent = culto.titulo || 'Culto Betel';
-        body.appendChild(title);
-
-        card.append(media, body);
-        grid.appendChild(card);
+      document.querySelectorAll('#albuns-grid button').forEach((btn, i) => {
+        const active = i === selectedAlbumIndex;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('ring-4', active);
+        btn.classList.toggle('ring-betel-terracotta', active);
       });
 
-      if (grid.children.length) listWrap.classList.remove('hidden');
+      if (loadedAlbumId === id) return;
+      loadedAlbumId = id;
+      albumPhotos = [];
+
+      const status = document.getElementById('album-status');
+      status.textContent = 'Carregando fotos…';
+      status.classList.remove('hidden');
+      document.getElementById('album-photos').classList.add('hidden');
+      document.getElementById('album-frame-wrap').classList.add('hidden');
+
+      fetch('/api/album?id=' + encodeURIComponent(id))
+        .then(response => (response.ok ? response.json() : Promise.reject()))
+        .then(data => {
+          if (loadedAlbumId !== id) return; // o visitante já trocou de álbum
+          if (!data.photos || !data.photos.length) throw new Error('vazio');
+          albumPhotos = data.photos;
+          renderAlbumPhotos(albumPhotos, album.titulo);
+        })
+        .catch(() => {
+          if (loadedAlbumId === id) showAlbumFallback(id);
+        });
+    }
+
+    // Foto ampliada
+    function showLightboxPhoto() {
+      const photo = albumPhotos[lightboxIndex];
+      if (!photo) return;
+      const img = document.getElementById('lightbox-img');
+      img.alt = 'Foto ' + (lightboxIndex + 1) + ' de ' + albumPhotos.length;
+      setPhotoSrc(img, photo, 1600);
+      document.getElementById('lightbox-count').textContent = (lightboxIndex + 1) + ' / ' + albumPhotos.length;
+    }
+
+    function openLightbox(index) {
+      lightboxIndex = index;
+      showLightboxPhoto();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lightbox-close').focus();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+      const thumb = document.getElementById('album-photos').children[lightboxIndex];
+      if (thumb) thumb.focus();
+    }
+
+    function stepLightbox(delta) {
+      lightboxIndex = (lightboxIndex + delta + albumPhotos.length) % albumPhotos.length;
+      showLightboxPhoto();
+    }
+
+    function initLightbox() {
+      const box = document.getElementById('lightbox');
+      if (!box) return;
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+      box.addEventListener('click', event => { if (event.target === box) closeLightbox(); });
+      document.addEventListener('keydown', event => {
+        if (box.classList.contains('hidden')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') stepLightbox(-1);
+        if (event.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      // Deslizar o dedo para trocar de foto no celular
+      let touchStartX = null;
+      box.addEventListener('touchstart', event => { touchStartX = event.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', event => {
+        if (touchStartX === null) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    function renderAlbunsDeFotos() {
+      const grid = document.getElementById('albuns-grid');
+      if (!grid) return;
+
+      ALBUNS_DE_FOTOS.forEach((album, index) => {
+        if (!getDriveFolderId(album.pasta)) return;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('role', 'tab');
+        card.className = 'group relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden bg-betel-navy text-left shadow-glass-light transition-all';
+
+        if (album.capa) {
+          const cover = document.createElement('img');
+          cover.src = album.capa;
+          cover.alt = '';
+          cover.loading = 'lazy';
+          cover.className = 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+          cover.onerror = () => cover.remove();
+          card.appendChild(cover);
+        }
+
+        const shade = document.createElement('span');
+        shade.className = 'absolute inset-0 bg-gradient-to-t from-betel-navy via-betel-navy/30 to-transparent';
+
+        const label = document.createElement('span');
+        label.className = 'absolute left-0 right-0 bottom-0 p-3 sm:p-5 block';
+        if (album.data) {
+          const date = document.createElement('span');
+          date.className = 'block font-mono text-[11px] font-semibold text-betel-terracottaGlow';
+          date.textContent = album.data;
+          label.appendChild(date);
+        }
+        const title = document.createElement('span');
+        title.className = 'block font-serif text-base sm:text-xl font-bold text-white leading-snug';
+        title.textContent = album.titulo;
+        label.appendChild(title);
+
+        card.append(shade, label);
+        card.addEventListener('click', () => {
+          selectedAlbumIndex = index;
+          loadSelectedAlbum();
+          document.getElementById('album-viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        grid.appendChild(card);
+      });
     }
 
     // Subtle Scroll Reveal Animation, Mouse Spotlight & Initial Route Sync
     document.addEventListener('DOMContentLoaded', () => {
       initMomentosMarquee();
-      renderCultosAnteriores();
+      renderAlbunsDeFotos();
+      initLightbox();
       syncViewFromHash();
       refreshLgpdProtocolBadge();
       updateServiceStatusPill();
