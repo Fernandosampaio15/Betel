@@ -2008,7 +2008,7 @@
 
     // Botões da 99: a 99 não tem link público que abra o app com o destino
     // preenchido, então o botão copia o endereço e leva para a página do app
-    // (na loja do celular aparece "Abrir" para quem já tem a 99 instalada).
+    // no aplicativo da loja do celular, onde aparece "Abrir" para quem já tem a 99.
     const DESTINO_99 = 'Rua Monte Taó, 52 - Jardim Camargo Novo, São Paulo - SP';
 
     function copyAddressFor99() {
@@ -2019,9 +2019,21 @@
     (function set99Links() {
       const ua = navigator.userAgent || '';
       let url = 'https://99app.com/';
-      if (/Android/i.test(ua)) url = 'https://play.google.com/store/apps/details?id=com.taxis99';
-      else if (/iPhone|iPad|iPod/i.test(ua)) url = 'https://apps.apple.com/br/app/id553663691';
-      document.querySelectorAll('a[data-app-99]').forEach(link => { link.href = url; });
+      let sameTab = false;
+      if (/Android/i.test(ua)) {
+        // Abre o aplicativo da Play Store direto na página da 99 (e não uma aba do navegador)
+        url = 'intent://details?id=com.taxis99#Intent;scheme=market;package=com.android.vending;' +
+              'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.taxis99') + ';end';
+        sameTab = true;
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        // Abre o aplicativo da App Store direto na página da 99
+        url = 'itms-apps://apps.apple.com/br/app/id553663691';
+        sameTab = true;
+      }
+      document.querySelectorAll('a[data-app-99]').forEach(link => {
+        link.href = url;
+        if (sameTab) link.removeAttribute('target'); // sem nova aba no celular
+      });
     })();
 
     // Copy Church Address
