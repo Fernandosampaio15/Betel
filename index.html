@@ -412,7 +412,7 @@
                 <i class="fa-brands fa-uber text-betel-terracottaGlow text-sm"></i>
                 <span>Uber</span>
               </a>
-              <a href="https://99app.com/rider/pickup?address=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener noreferrer"
+              <a href="https://99app.com/" data-app-99 onclick="copyAddressFor99()" title="Copia o endereço e abre a 99: é só colar no destino" target="_blank" rel="noopener noreferrer"
                  class="px-4 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 text-xs font-semibold inline-flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-car text-amber-300 text-xs"></i>
                 <span>99</span>
@@ -992,13 +992,17 @@
                 <span>Chamar na Uber</span>
               </a>
 
-              <a href="https://99app.com/rider/pickup?address=Rua%20Monte%20Ta%C3%B3%2C%2051%20-%20Fundos%2C%20Jd.%20Camargo%20Novo%2C%20Itaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP"
+              <a href="https://99app.com/" data-app-99 onclick="copyAddressFor99()" title="Copia o endereço e abre a 99: é só colar no destino"
                  target="_blank" rel="noopener noreferrer"
                  class="w-full py-3.5 px-5 rounded-xl bg-betel-terracotta hover:bg-betel-terracottaGlow text-white font-bold text-sm tracking-wide shadow-glow-terracotta flex items-center justify-center gap-2 transition-all">
                 <i class="fa-solid fa-car text-sm"></i>
                 <span>Chamar na 99</span>
               </a>
             </div>
+            <p class="text-xs text-betel-navy/60 -mt-1">
+              <i class="fa-solid fa-circle-info text-betel-terracotta mr-1"></i>
+              Na Uber o destino já abre preenchido. Na 99, o endereço é copiado ao tocar no botão: abra o app e cole em “Para onde vamos?”.
+            </p>
 
             <div class="flex flex-col sm:flex-row gap-3">
               <a href="https://www.google.com/maps/search/?api=1&query=Rua+Monte+Tao+51+Jardim+Camargo+Novo+Itaim+Paulista+Sao+Paulo+SP"
@@ -2001,6 +2005,24 @@
         showToast(successMessage);
       }
     }
+
+    // Botões da 99: a 99 não tem link público que abra o app com o destino
+    // preenchido, então o botão copia o endereço e leva para a página do app
+    // (na loja do celular aparece "Abrir" para quem já tem a 99 instalada).
+    const DESTINO_99 = 'Rua Monte Taó, 52 - Jardim Camargo Novo, São Paulo - SP';
+
+    function copyAddressFor99() {
+      copyTextToClipboard(DESTINO_99, 'Endereço copiado! Abra a 99 e cole no destino.');
+      trackPixel('FindLocation', { content_name: '99' });
+    }
+
+    (function set99Links() {
+      const ua = navigator.userAgent || '';
+      let url = 'https://99app.com/';
+      if (/Android/i.test(ua)) url = 'https://play.google.com/store/apps/details?id=com.taxis99';
+      else if (/iPhone|iPad|iPod/i.test(ua)) url = 'https://apps.apple.com/br/app/id553663691';
+      document.querySelectorAll('a[data-app-99]').forEach(link => { link.href = url; });
+    })();
 
     // Copy Church Address
     function copyAddress() {
